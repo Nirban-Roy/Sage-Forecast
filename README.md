@@ -44,6 +44,20 @@ flowchart LR
     classDef output fill:#2e7d32,stroke:#14401a,color:#FFFFFF,stroke-width:2px,font-weight:bold
 ```
 
+## 📊 Results
+
+Average error in degrees Celsius, 15 minutes ahead (lower is better).
+
+| Method | Complete data | Half the boxes silent | Half the sensors lost |
+|---|---|---|---|
+| Ours, gated experts | 0.433 | **2.486** | 2.462 |
+| LightGBM with neighbours | **0.418** | 3.545 | 3.555 |
+| Graph network | 0.430 | 3.145 | **2.202** |
+| Graph WaveNet style | 0.440 | 3.135 | 2.272 |
+| Persistence | 0.533 | 3.606 | 3.615 |
+
+The gated model is the most accurate when whole boxes go silent. On complete data, boosted trees with neighbours are slightly better. All numbers are in [`results/all_results.txt`](results/all_results.txt).
+
 ## ▶️ Run it
 
 1. **[Download the code](https://github.com/Nirban-Roy/Sage-Forecast/archive/refs/heads/main.zip)** and extract the compressed folder.
@@ -61,7 +75,11 @@ Sage-Forecast/
 ├── diagrams/
 │   └── architecture.drawio
 ├── figures/
-│   └── architecture.png
+│   ├── architecture.png
+│   └── loss_15min.png
+├── results/
+│   ├── all_results.txt
+│   └── results.json
 └── index.html
 ```
 

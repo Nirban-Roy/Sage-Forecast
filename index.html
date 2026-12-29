@@ -35,6 +35,7 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 14px}
 #net line.live{animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-26}}
 @media(prefers-reduced-motion:reduce){#net line.live{animation:none}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--deep)}
 .note{font-size:.82rem;color:var(--soft);margin-top:8px}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .steps li b{display:block;color:var(--deep)}
@@ -89,7 +90,10 @@ footer a{color:var(--deep);font-weight:700}
 
 <section id="results"><div class="wrap">
 <div class="eyebrow">The results</div><h2>How well it did</h2>
-<div class="card"><p>The final run is still in progress. Its tables and graphs will be added here.</p></div>
+<p class="lead">Average error in degrees Celsius, 15 minutes ahead. Lower is better. When half of the sensor boxes go silent, the gated model has the lowest error of all methods. On complete data, boosted trees that read neighbouring boxes stay slightly better.</p>
+<figure><div class="scroll"><table><thead><tr><th>Method</th><th>Complete data</th><th>Half the boxes silent</th><th>Half the sensors lost</th></tr></thead><tbody><tr><td>Ours, gated experts</td><td>0.433</td><td><b>2.486</b></td><td>2.462</td></tr><tr><td>LightGBM with neighbours</td><td><b>0.418</b></td><td>3.545</td><td>3.555</td></tr><tr><td>Graph network</td><td>0.430</td><td>3.145</td><td><b>2.202</b></td></tr><tr><td>Graph WaveNet style</td><td>0.440</td><td>3.135</td><td>2.272</td></tr><tr><td>Persistence</td><td>0.533</td><td>3.606</td><td>3.615</td></tr></tbody></table></div></figure>
+<figure style="margin-top:14px"><img src="figures/loss_15min.png" alt="Error as sensors or whole boxes are removed" style="max-width:640px;width:100%;margin:auto"><figcaption>Error as sensors (left) or whole boxes (right) are removed. The red line is our model.</figcaption></figure>
+<p class="note">One week of data from one network. The test period had been seen while earlier versions were built.</p>
 </div></section>
 
 <section id="code"><div class="wrap">
