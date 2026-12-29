@@ -56,13 +56,15 @@ Average error in degrees Celsius, 15 minutes ahead (lower is better).
 | Graph WaveNet style | 0.440 | 3.135 | 2.272 |
 | Persistence | 0.533 | 3.606 | 3.615 |
 
-The gated model is the most accurate when whole boxes go silent. On complete data, boosted trees with neighbours are slightly better. All numbers are in [`results/all_results.txt`](results/all_results.txt).
+The gated model is the most accurate when whole boxes go silent. On complete data, boosted trees with neighbours are slightly better. 
+
+**[📁 All results](results/)**: every number is in [`all_results.txt`](results/all_results.txt) and [`results.json`](results/results.json). The [live website](https://nirban-roy.github.io/Sage-Forecast/#results) shows them as drop-down tables.
 
 ## ▶️ Run it
 
-1. **[Download the code](https://github.com/Nirban-Roy/Sage-Forecast/archive/refs/heads/main.zip)** and extract the compressed folder.
-2. Open `code/sage_forecast.ipynb` in Jupyter or Kaggle with a graphics processor and attach the data set.
-3. Press **Run All**. Missing packages install on their own.
+**[⬇ Download the code as ZIP](https://github.com/Nirban-Roy/Sage-Forecast/archive/refs/heads/main.zip)**
+
+<img src="figures/run-it.svg" alt="Download the code as a compressed folder and extract it. Open code/sage_forecast.ipynb in Jupyter or Kaggle with a graphics processor and attach the data set. Press Run All. Missing packages install on their own." width="640">
 
 The data set is not part of this repository. Results of a new run can differ slightly.
 
@@ -76,7 +78,8 @@ Sage-Forecast/
 │   └── architecture.drawio
 ├── figures/
 │   ├── architecture.png
-│   └── loss_15min.png
+│   ├── loss_15min.png
+│   └── run-it.svg
 ├── results/
 │   ├── all_results.txt
 │   └── results.json
