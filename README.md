@@ -58,8 +58,6 @@ Average error in degrees Celsius, 15 minutes ahead (lower is better).
 
 The gated model is the most accurate when whole boxes go silent. On complete data, boosted trees with neighbours are slightly better. 
 
-**[📁 All results](results/)**: every number is in [`all_results.txt`](results/all_results.txt) and [`results.json`](results/results.json). The [live website](https://nirban-roy.github.io/Sage-Forecast/#results) shows them as drop-down tables.
-
 ## ▶️ Run it
 
 **[⬇ Download the code as ZIP](https://github.com/Nirban-Roy/Sage-Forecast/archive/refs/heads/main.zip)**
