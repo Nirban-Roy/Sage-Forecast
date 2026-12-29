@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sage-Forecast</title>
+<meta name="description" content="Sensor node temperature forecasting that keeps working when most readings are missing.">
+<style>
+:root{color-scheme:light;--bg:#faf6fd;--card:#fff;--ink:#1f0f33;--soft:#5f4b78;--line:#e6d6f2;--deep:#6b21a8;--acc:#c2185b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;font-weight:600}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:10px;color:var(--deep)}
+img{max-width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--deep)}
+nav div{max-width:980px;margin:auto;display:flex;gap:4px;padding:10px 16px;overflow-x:auto}
+nav a{color:#f3e8fd;text-decoration:none;font-size:.9rem;font-weight:600;padding:4px 14px;border-radius:20px;white-space:nowrap}
+nav a:hover{background:var(--acc);color:#fff}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+header{background:linear-gradient(120deg,#2a0a4a,#6b21a8 55%,#db2777);color:#fff;padding:clamp(40px,8vw,76px) 0}
+header h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+header p{max-width:56ch;margin:14px 0 24px;color:#f6e9ff;font-size:1.05rem}
+.eyebrow{color:var(--acc);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+header .eyebrow{color:#f9a8d4}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:30px;padding:11px 22px;font-weight:700;font-size:.95rem;text-decoration:none;margin:0 8px 8px 0}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffffa0}
+section{padding:clamp(36px,6vw,56px) 0 0}
+.lead{color:var(--soft);max-width:68ch;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:14px;padding:16px}
+.demo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.demo svg{width:100%;height:auto;display:block;background:#2a0a4a;border-radius:12px}
+input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 14px}
+.note{font-size:.82rem;color:var(--soft);margin-top:8px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.steps li b{display:block;color:var(--deep)}
+figure{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+figcaption{font-size:.95rem;color:var(--soft);margin-top:10px}
+.scroll{overflow-x:auto}
+.scroll img{min-width:760px}
+.term{background:#0b0f14;border-radius:12px;padding:14px 16px;color:#d7e3ee}
+.line{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;padding:6px 0;font-size:.92rem}
+.line b{color:#3fb950;font:700 .9rem/1.7 Consolas,monospace}
+.term code{background:#1c2733;color:#7ee0c3;border-radius:5px;padding:2px 7px;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--soft);padding:40px 16px 30px;font-size:.9rem}
+footer a{color:var(--deep);font-weight:700}
+@media(max-width:760px){.demo,.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div><a href="#concept">Concept</a><a href="#architecture">Architecture</a><a href="#experts">Experts</a><a href="#code">Code</a></div></nav>
+<header><div class="wrap">
+<div class="eyebrow">Python research code</div>
+<h1>Sage-Forecast</h1>
+<p>A forecaster for sensor node temperature that keeps working when many readings are missing, by borrowing from other zones and other nodes.</p>
+<a class="btn" href="#concept">Try the idea</a><a class="btn ghost" href="#code">Run the code</a>
+</div></header>
+
+<section id="concept"><div class="wrap">
+<div class="eyebrow">The concept</div><h2>What it does</h2>
+<p class="lead">Sensor boxes lose readings all the time. Move the slider to switch some of them off and see where the forecaster for the centre box has to look.</p>
+<div class="demo">
+<svg id="net" viewBox="0 0 420 300" role="img" aria-label="Sensor boxes switching off and the centre box borrowing from those that still report"></svg>
+<div class="card">
+<label for="loss"><b>Sensors switched off: <span id="pct">0</span>%</b></label>
+<input id="loss" type="range" min="0" max="100" value="0" step="10">
+<p id="say"></p>
+<p class="note">This is an illustration of the idea. It does not show measured data or model output.</p>
+</div></div>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+<div class="eyebrow">The architecture</div><h2>How the pieces fit</h2>
+<figure><div class="scroll"><a href="figures/architecture.png" target="_blank"><img src="figures/architecture.png" alt="Four experts read the sensor window and an availability gate combines their forecasts"></a></div>
+<figcaption>Four experts read the same two hour window. A small gate looks at how much of it can still be seen and decides how far to trust each one.</figcaption></figure>
+</div></section>
+
+<section id="experts"><div class="wrap">
+<div class="eyebrow">The experts</div><h2>Who answers</h2>
+<ul class="steps">
+<li class="card"><b>Boosted trees</b>Read recent history and how linked series have just changed.</li>
+<li class="card"><b>Attention across zones</b>Lets one temperature zone of a box learn from the others.</li>
+<li class="card"><b>Sensor graph network</b>Passes information between zones and between related boxes.</li>
+<li class="card"><b>Climatology</b>The usual temperature for that zone and hour, for when little else is left.</li>
+</ul>
+</div></section>
+
+<section id="code"><div class="wrap">
+<div class="eyebrow">The code</div><h2>Run it yourself</h2>
+<p class="lead">The data set is not part of the repository. Results of a new run can differ slightly.</p>
+<a class="btn" href="https://github.com/Nirban-Roy/Sage-Forecast/archive/refs/heads/main.zip">&#11015; Download the code (.zip)</a>
+<div class="term" style="margin-top:12px">
+<div class="line"><b>01 &#10095;</b><span>Download the code as ZIP and unzip it.</span></div>
+<div class="line"><b>02 &#10095;</b><span>Open <code>code/sage_forecast.ipynb</code> in Jupyter or Kaggle (GPU) and attach the data set.</span></div>
+<div class="line"><b>03 &#10095;</b><span>Press Run All. Missing packages install on their own.</span></div>
+</div>
+</div></section>
+
+<footer>Made by <a href="http://www.nirbanroy.com">Nirban Roy</a></footer>
+<script>
+(() => {
+const svg = document.getElementById('net'), NS = 'http://www.w3.org/2000/svg';
+const boxes = [[210,150],[70,60],[210,40],[350,60],[60,160],[360,160],[80,250],[210,265],[345,248]];
+const order = [3,6,1,8,4,2,7,5,0];
+function el(tag, a) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+function draw(p) {
+  svg.textContent = '';
+  const off = new Set(order.slice(0, Math.round(p / 100 * 9)));
+  boxes.forEach(([x,y], i) => { if (i && !off.has(i)) el('line', {x1:x,y1:y,x2:210,y2:150,stroke:'#f9a8d4','stroke-width':2.5,'stroke-dasharray':'7 6'}); });
+  boxes.forEach(([x,y], i) => {
+    el('rect', {x:x-27,y:y-19,width:54,height:38,rx:8,fill: off.has(i) ? '#4a3b5c' : (i ? '#7c3aed' : '#db2777'),stroke:'#fff','stroke-width':1.5});
+    el('text', {x:x,y:y+5,'text-anchor':'middle',fill:'#fff','font-size':13,'font-weight':700,'font-family':'system-ui'}).textContent = off.has(i) ? 'off' : (i ? 'box' : 'target');
+  });
+  const left = 8 - [...off].filter(i => i).length;
+  document.getElementById('pct').textContent = p;
+  document.getElementById('say').textContent = off.has(0) && !left ? 'Nothing is reporting. The usual value for this zone and hour is all that is left.'
+    : off.has(0) ? 'The centre box is silent. The forecast has to borrow from the boxes that still report.'
+    : left ? 'The centre box is reporting, and ' + left + ' neighbours can help.' : 'Only the centre box is left, so its own history matters most.';
+}
+const s = document.getElementById('loss'); s.oninput = () => draw(+s.value); draw(0);
+})();
+</script>
+</body>
+</html>

@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1b4c,50:1e4fbf,100:00a8b5&height=180&section=header&text=Borrowing%20from%20Neighbors&fontColor=ffffff&fontSize=40&fontAlignY=35&desc=Temperature%20forecasting%20under%20extreme%20sensor%20loss&descAlignY=58" alt="Borrowing from Neighbors" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2a0a4a,50:6b21a8,100:db2777&height=180&section=header&text=Sage-Forecast&fontColor=ffffff&fontSize=40&fontAlignY=35&desc=Temperature%20forecasting%20under%20extreme%20sensor%20loss&descAlignY=58" alt="Sage-Forecast" />
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white) ![LightGBM](https://img.shields.io/badge/LightGBM-00A86B?style=for-the-badge) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+
+**[🚀 Live website](https://nirban-roy.github.io/Sage-Forecast/)**
 
 </div>
 
@@ -33,19 +35,19 @@ flowchart LR
     F --> H(["Temperature<br/>forecast"]):::output
     G --> H
     L[("Training<br/>period")]:::store -.-> B
-    classDef input fill:#0d1b4c,stroke:#050c24,color:#FFFFFF,stroke-width:2px,font-weight:bold
-    classDef process fill:#1e4fbf,stroke:#0d1b4c,color:#FFFFFF,stroke-width:2px,font-weight:bold
-    classDef data fill:#00838f,stroke:#004d55,color:#FFFFFF,stroke-width:2px,font-weight:bold
-    classDef decision fill:#f28c28,stroke:#8a4a0a,color:#FFFFFF,stroke-width:2px,font-weight:bold
-    classDef safe fill:#c2562f,stroke:#6e2a12,color:#FFFFFF,stroke-width:2px,font-weight:bold
-    classDef store fill:#6b4c9a,stroke:#3a2760,color:#FFFFFF,stroke-width:2px,font-weight:bold
+    classDef input fill:#2a0a4a,stroke:#16052a,color:#FFFFFF,stroke-width:2px,font-weight:bold
+    classDef process fill:#6b21a8,stroke:#2a0a4a,color:#FFFFFF,stroke-width:2px,font-weight:bold
+    classDef data fill:#9d4edd,stroke:#5a189a,color:#FFFFFF,stroke-width:2px,font-weight:bold
+    classDef decision fill:#db2777,stroke:#831843,color:#FFFFFF,stroke-width:2px,font-weight:bold
+    classDef safe fill:#be185d,stroke:#6d0f36,color:#FFFFFF,stroke-width:2px,font-weight:bold
+    classDef store fill:#475569,stroke:#1e293b,color:#FFFFFF,stroke-width:2px,font-weight:bold
     classDef output fill:#2e7d32,stroke:#14401a,color:#FFFFFF,stroke-width:2px,font-weight:bold
 ```
 
 ## ▶️ Run it
 
-1. **[Download the code as ZIP](https://github.com/Nirban-Roy/Borrowing-from-Neighbors/archive/refs/heads/main.zip)** and unzip it.
-2. Open `code/borrowing_from_neighbors.ipynb` in Jupyter or Kaggle (GPU) and attach the data set.
+1. **[Download the code as ZIP](https://github.com/Nirban-Roy/Sage-Forecast/archive/refs/heads/main.zip)** and unzip it.
+2. Open `code/sage_forecast.ipynb` in Jupyter or Kaggle (GPU) and attach the data set.
 3. Press **Run All**. Missing packages install on their own.
 
 The data set is not part of this repository. Results of a new run can differ slightly.
@@ -53,13 +55,14 @@ The data set is not part of this repository. Results of a new run can differ sli
 ## 🗂️ Directory structure
 
 ```text
-Borrowing-from-Neighbors/
+Sage-Forecast/
 ├── code/
-│   └── borrowing_from_neighbors.ipynb
+│   └── sage_forecast.ipynb
 ├── diagrams/
 │   └── architecture.drawio
-└── figures/
-    └── architecture.png
+├── figures/
+│   └── architecture.png
+└── index.html
 ```
 
 <div align="center">
