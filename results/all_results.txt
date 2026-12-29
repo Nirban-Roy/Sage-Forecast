@@ -1,0 +1,798 @@
+All results on the test period. Errors are in degrees Celsius, at 5, 15, 30 and 60 minutes ahead.
+
+================ Main comparison ================
+Persistence                                                  natural            mean absolute 0.257 0.533 0.866 1.389 | root mean square 0.598 0.951 1.391 2.093
+Climatology                                                  natural            mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        natural            mean absolute 0.576 0.808 1.101 1.574 | root mean square 0.953 1.279 1.684 2.329
+LightGBM (boosted trees)                                     natural            mean absolute 0.205 0.446 0.733 1.165 | root mean square 0.562 0.848 1.206 1.777
+LightGBM, loss augmented                                     natural            mean absolute 0.273 0.523 0.773 1.252 | root mean square 0.651 0.946 1.252 1.862
+LightGBM with neighbours                                     natural            mean absolute 0.195 0.418 0.680 1.088 | root mean square 0.529 0.797 1.129 1.691
+LightGBM with neighbours, loss augmented                     natural            mean absolute 0.254 0.495 0.742 1.182 | root mean square 0.612 0.873 1.186 1.767
+Gated recurrent network, temperature only                    natural            mean absolute 0.218 0.454 0.736 1.177 | root mean square 0.563 0.850 1.203 1.785
+Gated recurrent network, all sensors                         natural            mean absolute 0.270 0.522 0.825 1.294 | root mean square 0.782 1.042 1.377 1.943
+Long short-term memory                                       natural            mean absolute 0.231 0.475 0.764 1.208 | root mean square 0.563 0.864 1.230 1.822
+Temporal convolution network                                 natural            mean absolute 0.229 0.464 0.752 1.200 | root mean square 0.572 0.866 1.226 1.809
+DLinear                                                      natural            mean absolute 0.231 0.482 0.781 1.268 | root mean square 0.594 0.909 1.291 1.912
+TSMixer                                                      natural            mean absolute 0.234 0.476 0.764 1.217 | root mean square 0.576 0.881 1.249 1.840
+Transformer                                                  natural            mean absolute 0.225 0.467 0.754 1.204 | root mean square 0.559 0.861 1.229 1.819
+PatchTST                                                     natural            mean absolute 0.240 0.483 0.776 1.222 | root mean square 0.582 0.879 1.246 1.831
+iTransformer                                                 natural            mean absolute 0.248 0.516 0.813 1.333 | root mean square 0.588 0.918 1.302 1.962
+Recurrent network with decay                                 natural            mean absolute 0.235 0.481 0.775 1.224 | root mean square 0.577 0.879 1.247 1.833
+Graph WaveNet style                                          natural            mean absolute 0.222 0.440 0.714 1.152 | root mean square 0.496 0.773 1.126 1.716
+Cross zone recurrent network                                 natural            mean absolute 0.215 0.438 0.715 1.152 | root mean square 0.499 0.773 1.128 1.725
+Graph with shortcut                                          natural            mean absolute 0.210 0.430 0.706 1.153 | root mean square 0.527 0.795 1.146 1.741
+Ours, gated experts                                          natural            mean absolute 0.212 0.433 0.711 1.115 | root mean square 0.527 0.796 1.149 1.693
+
+================ Artificial sensor loss ================
+Persistence                                                  channel 10%        mean absolute 0.919 1.120 1.425 1.878 | root mean square 3.168 3.047 3.191 3.389
+Climatology                                                  channel 10%        mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        channel 10%        mean absolute 1.206 1.367 1.635 2.045 | root mean square 3.245 3.152 3.313 3.526
+LightGBM (boosted trees)                                     channel 10%        mean absolute 0.873 1.041 1.306 1.677 | root mean square 3.161 3.006 3.101 3.189
+LightGBM, loss augmented                                     channel 10%        mean absolute 0.810 0.987 1.285 1.650 | root mean square 2.686 2.480 2.911 2.875
+LightGBM with neighbours                                     channel 10%        mean absolute 0.865 1.016 1.260 1.613 | root mean square 3.157 2.998 3.072 3.150
+LightGBM with neighbours, loss augmented                     channel 10%        mean absolute 0.810 0.965 1.213 1.587 | root mean square 2.747 2.428 2.642 2.784
+Gated recurrent network, temperature only                    channel 10%        mean absolute 0.886 1.060 1.324 1.706 | root mean square 3.245 3.098 3.210 3.319
+Gated recurrent network, all sensors                         channel 10%        mean absolute 0.742 0.957 1.226 1.638 | root mean square 2.557 2.485 2.571 2.804
+Long short-term memory                                       channel 10%        mean absolute 0.756 0.970 1.238 1.625 | root mean square 2.609 2.564 2.688 2.906
+Temporal convolution network                                 channel 10%        mean absolute 0.757 0.952 1.233 1.616 | root mean square 2.756 2.663 2.807 2.952
+DLinear                                                      channel 10%        mean absolute 0.916 1.093 1.374 1.798 | root mean square 3.222 3.089 3.218 3.363
+TSMixer                                                      channel 10%        mean absolute 0.741 0.947 1.218 1.614 | root mean square 2.635 2.551 2.684 2.880
+Transformer                                                  channel 10%        mean absolute 0.781 0.986 1.249 1.623 | root mean square 2.641 2.562 2.676 2.850
+PatchTST                                                     channel 10%        mean absolute 0.810 1.021 1.294 1.668 | root mean square 2.852 2.791 2.901 3.043
+iTransformer                                                 channel 10%        mean absolute 0.889 1.088 1.369 1.827 | root mean square 3.090 2.974 3.106 3.281
+Recurrent network with decay                                 channel 10%        mean absolute 0.793 1.010 1.280 1.664 | root mean square 2.627 2.577 2.709 2.905
+Graph WaveNet style                                          channel 10%        mean absolute 0.532 0.719 0.979 1.373 | root mean square 2.088 2.043 2.160 2.396
+Cross zone recurrent network                                 channel 10%        mean absolute 0.577 0.783 1.038 1.433 | root mean square 1.843 1.958 2.062 2.397
+Graph with shortcut                                          channel 10%        mean absolute 0.500 0.697 0.954 1.367 | root mean square 1.874 1.921 2.009 2.330
+Ours, gated experts                                          channel 10%        mean absolute 0.631 0.844 1.088 1.446 | root mean square 1.968 2.152 2.190 2.428
+Persistence                                                  channel 30%        mean absolute 2.187 2.385 2.567 2.910 | root mean square 5.434 5.496 5.341 5.312
+Climatology                                                  channel 30%        mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        channel 30%        mean absolute 2.410 2.576 2.731 3.039 | root mean square 5.468 5.540 5.398 5.379
+LightGBM (boosted trees)                                     channel 30%        mean absolute 2.150 2.319 2.471 2.738 | root mean square 5.428 5.463 5.281 5.167
+LightGBM, loss augmented                                     channel 30%        mean absolute 1.905 2.039 2.349 2.545 | root mean square 4.718 4.631 4.980 4.589
+LightGBM with neighbours                                     channel 30%        mean absolute 2.145 2.302 2.437 2.694 | root mean square 5.427 5.462 5.268 5.157
+LightGBM with neighbours, loss augmented                     channel 30%        mean absolute 1.932 2.014 2.198 2.482 | root mean square 4.830 4.562 4.583 4.485
+Gated recurrent network, temperature only                    channel 30%        mean absolute 2.163 2.338 2.483 2.793 | root mean square 5.660 5.693 5.523 5.443
+Gated recurrent network, all sensors                         channel 30%        mean absolute 1.729 1.909 2.085 2.426 | root mean square 4.547 4.545 4.423 4.421
+Long short-term memory                                       channel 30%        mean absolute 1.885 2.061 2.246 2.582 | root mean square 4.850 4.849 4.758 4.761
+Temporal convolution network                                 channel 30%        mean absolute 1.852 2.025 2.209 2.528 | root mean square 4.967 4.981 4.849 4.784
+DLinear                                                      channel 30%        mean absolute 2.224 2.400 2.559 2.902 | root mean square 5.535 5.588 5.423 5.398
+TSMixer                                                      channel 30%        mean absolute 1.816 2.012 2.175 2.524 | root mean square 4.721 4.787 4.604 4.641
+Transformer                                                  channel 30%        mean absolute 1.949 2.112 2.261 2.561 | root mean square 4.754 4.763 4.606 4.575
+PatchTST                                                     channel 30%        mean absolute 2.012 2.217 2.347 2.680 | root mean square 5.148 5.201 4.980 4.965
+iTransformer                                                 channel 30%        mean absolute 2.124 2.324 2.487 2.872 | root mean square 5.342 5.413 5.239 5.236
+Recurrent network with decay                                 channel 30%        mean absolute 1.959 2.160 2.321 2.654 | root mean square 4.721 4.788 4.623 4.665
+Graph WaveNet style                                          channel 30%        mean absolute 1.263 1.427 1.597 1.931 | root mean square 3.906 3.960 3.811 3.777
+Cross zone recurrent network                                 channel 30%        mean absolute 1.424 1.616 1.789 2.135 | root mean square 3.634 3.809 3.650 3.780
+Graph with shortcut                                          channel 30%        mean absolute 1.198 1.372 1.546 1.901 | root mean square 3.595 3.689 3.568 3.609
+Ours, gated experts                                          channel 30%        mean absolute 1.475 1.648 1.830 2.138 | root mean square 3.496 3.445 3.495 3.594
+Persistence                                                  channel 50%        mean absolute 3.566 3.615 3.743 3.938 | root mean square 7.135 6.986 6.823 6.582
+Climatology                                                  channel 50%        mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        channel 50%        mean absolute 3.724 3.750 3.862 4.030 | root mean square 7.155 7.012 6.857 6.621
+LightGBM (boosted trees)                                     channel 50%        mean absolute 3.539 3.566 3.670 3.803 | root mean square 7.130 6.958 6.770 6.466
+LightGBM, loss augmented                                     channel 50%        mean absolute 3.169 3.178 3.502 3.517 | root mean square 6.435 6.227 6.494 5.911
+LightGBM with neighbours                                     channel 50%        mean absolute 3.536 3.555 3.655 3.793 | root mean square 7.129 6.958 6.766 6.476
+LightGBM with neighbours, loss augmented                     channel 50%        mean absolute 3.207 3.162 3.305 3.486 | root mean square 6.520 6.187 6.093 5.836
+Gated recurrent network, temperature only                    channel 50%        mean absolute 3.538 3.580 3.687 3.888 | root mean square 7.407 7.243 7.037 6.787
+Gated recurrent network, all sensors                         channel 50%        mean absolute 2.899 2.963 3.063 3.315 | root mean square 6.242 6.082 5.837 5.658
+Long short-term memory                                       channel 50%        mean absolute 3.188 3.252 3.373 3.635 | root mean square 6.581 6.459 6.253 6.132
+Temporal convolution network                                 channel 50%        mean absolute 3.073 3.115 3.263 3.495 | root mean square 6.607 6.433 6.281 6.052
+DLinear                                                      channel 50%        mean absolute 3.640 3.676 3.798 4.003 | root mean square 7.265 7.110 6.949 6.735
+TSMixer                                                      channel 50%        mean absolute 3.081 3.159 3.274 3.516 | root mean square 6.523 6.386 6.185 5.964
+Transformer                                                  channel 50%        mean absolute 3.262 3.283 3.371 3.570 | root mean square 6.524 6.375 6.139 5.927
+PatchTST                                                     channel 50%        mean absolute 3.319 3.405 3.485 3.724 | root mean square 6.855 6.755 6.488 6.303
+iTransformer                                                 channel 50%        mean absolute 3.484 3.553 3.678 3.924 | root mean square 7.052 6.925 6.755 6.555
+Recurrent network with decay                                 channel 50%        mean absolute 3.281 3.366 3.471 3.697 | root mean square 6.569 6.487 6.266 6.087
+Graph WaveNet style                                          channel 50%        mean absolute 2.212 2.272 2.410 2.647 | root mean square 5.497 5.369 5.159 4.901
+Cross zone recurrent network                                 channel 50%        mean absolute 2.508 2.603 2.728 2.984 | root mean square 5.407 5.387 5.211 5.044
+Graph with shortcut                                          channel 50%        mean absolute 2.114 2.202 2.328 2.596 | root mean square 5.203 5.145 4.910 4.699
+Ours, gated experts                                          channel 50%        mean absolute 2.396 2.462 2.618 2.838 | root mean square 4.587 4.470 4.486 4.464
+Persistence                                                  channel 70%        mean absolute 4.817 4.866 4.897 4.977 | root mean square 8.405 8.188 8.063 7.863
+Climatology                                                  channel 70%        mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        channel 70%        mean absolute 4.913 4.947 4.965 5.030 | root mean square 8.415 8.202 8.080 7.882
+LightGBM (boosted trees)                                     channel 70%        mean absolute 4.800 4.831 4.845 4.873 | root mean square 8.402 8.165 8.021 7.764
+LightGBM, loss augmented                                     channel 70%        mean absolute 4.430 4.417 4.712 4.626 | root mean square 7.874 7.541 7.845 7.398
+LightGBM with neighbours                                     channel 70%        mean absolute 4.799 4.826 4.835 4.879 | root mean square 8.401 8.167 8.015 7.775
+LightGBM with neighbours, loss augmented                     channel 70%        mean absolute 4.467 4.416 4.518 4.616 | root mean square 7.939 7.515 7.543 7.351
+Gated recurrent network, temperature only                    channel 70%        mean absolute 4.815 4.860 4.905 4.996 | root mean square 8.741 8.493 8.377 8.161
+Gated recurrent network, all sensors                         channel 70%        mean absolute 4.179 4.203 4.261 4.386 | root mean square 7.783 7.487 7.390 7.195
+Long short-term memory                                       channel 70%        mean absolute 4.542 4.582 4.663 4.811 | root mean square 8.146 7.904 7.837 7.701
+Temporal convolution network                                 channel 70%        mean absolute 4.330 4.350 4.445 4.570 | root mean square 8.026 7.744 7.678 7.495
+DLinear                                                      channel 70%        mean absolute 4.934 4.974 5.010 5.118 | root mean square 8.559 8.339 8.228 8.061
+TSMixer                                                      channel 70%        mean absolute 4.409 4.462 4.533 4.659 | root mean square 8.032 7.786 7.696 7.510
+Transformer                                                  channel 70%        mean absolute 4.568 4.564 4.600 4.706 | root mean square 8.033 7.750 7.650 7.468
+PatchTST                                                     channel 70%        mean absolute 4.679 4.753 4.777 4.935 | root mean square 8.355 8.147 8.008 7.887
+iTransformer                                                 channel 70%        mean absolute 4.751 4.821 4.874 5.019 | root mean square 8.360 8.163 8.067 7.917
+Recurrent network with decay                                 channel 70%        mean absolute 4.574 4.620 4.682 4.824 | root mean square 8.066 7.848 7.754 7.591
+Graph WaveNet style                                          channel 70%        mean absolute 3.441 3.470 3.547 3.726 | root mean square 7.026 6.797 6.700 6.592
+Cross zone recurrent network                                 channel 70%        mean absolute 3.793 3.882 3.947 4.137 | root mean square 7.112 7.029 6.906 6.899
+Graph with shortcut                                          channel 70%        mean absolute 3.351 3.415 3.495 3.679 | root mean square 6.791 6.662 6.550 6.498
+Ours, gated experts                                          channel 70%        mean absolute 3.205 3.268 3.382 3.495 | root mean square 5.277 5.140 5.214 5.107
+Persistence                                                  channel 90%        mean absolute 6.116 6.109 6.080 6.011 | root mean square 9.459 9.339 9.156 8.827
+Climatology                                                  channel 90%        mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        channel 90%        mean absolute 6.149 6.138 6.105 6.029 | root mean square 9.462 9.344 9.161 8.834
+LightGBM (boosted trees)                                     channel 90%        mean absolute 6.109 6.090 6.047 5.932 | root mean square 9.456 9.325 9.124 8.746
+LightGBM, loss augmented                                     channel 90%        mean absolute 5.832 5.836 6.019 5.814 | root mean square 9.262 9.138 9.123 8.676
+LightGBM with neighbours                                     channel 90%        mean absolute 6.108 6.089 6.046 5.959 | root mean square 9.454 9.322 9.120 8.770
+LightGBM with neighbours, loss augmented                     channel 90%        mean absolute 5.842 5.865 5.893 5.838 | root mean square 9.268 9.164 9.026 8.702
+Gated recurrent network, temperature only                    channel 90%        mean absolute 6.110 6.118 6.108 6.070 | root mean square 9.821 9.697 9.505 9.143
+Gated recurrent network, all sensors                         channel 90%        mean absolute 5.653 5.661 5.628 5.609 | root mean square 9.186 9.055 8.843 8.507
+Long short-term memory                                       channel 90%        mean absolute 5.986 6.015 6.024 6.024 | root mean square 9.552 9.446 9.293 8.987
+Temporal convolution network                                 channel 90%        mean absolute 5.695 5.695 5.706 5.673 | root mean square 9.247 9.108 8.948 8.598
+DLinear                                                      channel 90%        mean absolute 6.269 6.262 6.245 6.222 | root mean square 9.628 9.509 9.342 9.060
+TSMixer                                                      channel 90%        mean absolute 5.887 5.917 5.920 5.895 | root mean square 9.454 9.343 9.175 8.832
+Transformer                                                  channel 90%        mean absolute 5.997 5.986 5.951 5.937 | root mean square 9.500 9.368 9.165 8.835
+PatchTST                                                     channel 90%        mean absolute 6.228 6.278 6.245 6.294 | root mean square 9.752 9.683 9.473 9.234
+iTransformer                                                 channel 90%        mean absolute 6.075 6.107 6.106 6.101 | root mean square 9.449 9.365 9.212 8.935
+Recurrent network with decay                                 channel 90%        mean absolute 5.939 5.965 5.948 5.959 | root mean square 9.480 9.385 9.195 8.888
+Graph WaveNet style                                          channel 90%        mean absolute 5.858 5.827 5.798 5.797 | root mean square 9.452 9.270 9.047 8.772
+Cross zone recurrent network                                 channel 90%        mean absolute 5.542 5.562 5.570 5.597 | root mean square 9.101 8.939 8.781 8.514
+Graph with shortcut                                          channel 90%        mean absolute 5.851 5.870 5.835 5.812 | root mean square 9.378 9.234 9.024 8.737
+Ours, gated experts                                          channel 90%        mean absolute 4.119 4.130 4.164 4.204 | root mean square 6.061 5.950 5.873 5.787
+Persistence                                                  node 10%           mean absolute 0.908 1.172 1.462 1.897 | root mean square 3.110 3.303 3.357 3.556
+Climatology                                                  node 10%           mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        node 10%           mean absolute 1.191 1.417 1.670 2.060 | root mean square 3.188 3.400 3.474 3.684
+LightGBM (boosted trees)                                     node 10%           mean absolute 0.861 1.094 1.342 1.691 | root mean square 3.104 3.274 3.285 3.377
+LightGBM, loss augmented                                     node 10%           mean absolute 0.902 1.147 1.386 1.769 | root mean square 3.138 3.308 3.342 3.469
+LightGBM with neighbours                                     node 10%           mean absolute 0.853 1.067 1.294 1.625 | root mean square 3.099 3.260 3.260 3.341
+LightGBM with neighbours, loss augmented                     node 10%           mean absolute 0.889 1.131 1.357 1.711 | root mean square 3.121 3.313 3.342 3.442
+Gated recurrent network, temperature only                    node 10%           mean absolute 0.880 1.108 1.366 1.725 | root mean square 3.255 3.408 3.446 3.534
+Gated recurrent network, all sensors                         node 10%           mean absolute 0.891 1.135 1.408 1.798 | root mean square 3.157 3.326 3.369 3.493
+Long short-term memory                                       node 10%           mean absolute 0.890 1.127 1.393 1.759 | root mean square 3.233 3.392 3.452 3.555
+Temporal convolution network                                 node 10%           mean absolute 0.852 1.078 1.343 1.713 | root mean square 3.099 3.256 3.312 3.418
+DLinear                                                      node 10%           mean absolute 0.903 1.148 1.411 1.816 | root mean square 3.172 3.349 3.388 3.536
+TSMixer                                                      node 10%           mean absolute 0.885 1.120 1.386 1.757 | root mean square 3.198 3.361 3.416 3.520
+Transformer                                                  node 10%           mean absolute 0.888 1.120 1.381 1.753 | root mean square 3.225 3.374 3.420 3.526
+PatchTST                                                     node 10%           mean absolute 0.947 1.187 1.451 1.824 | root mean square 3.324 3.502 3.544 3.665
+iTransformer                                                 node 10%           mean absolute 0.896 1.160 1.423 1.858 | root mean square 3.112 3.307 3.358 3.530
+Recurrent network with decay                                 node 10%           mean absolute 0.887 1.126 1.393 1.766 | root mean square 3.206 3.370 3.417 3.528
+Graph WaveNet style                                          node 10%           mean absolute 0.780 0.984 1.229 1.602 | root mean square 2.906 3.036 3.076 3.216
+Cross zone recurrent network                                 node 10%           mean absolute 0.872 1.091 1.346 1.710 | root mean square 3.207 3.366 3.401 3.505
+Graph with shortcut                                          node 10%           mean absolute 0.766 0.966 1.217 1.597 | root mean square 2.956 3.061 3.110 3.255
+Ours, gated experts                                          node 10%           mean absolute 0.664 0.856 1.108 1.457 | root mean square 2.124 2.176 2.279 2.490
+Persistence                                                  node 30%           mean absolute 2.253 2.399 2.629 2.952 | root mean square 5.593 5.339 5.431 5.434
+Climatology                                                  node 30%           mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        node 30%           mean absolute 2.478 2.591 2.793 3.081 | root mean square 5.627 5.387 5.488 5.501
+LightGBM (boosted trees)                                     node 30%           mean absolute 2.216 2.335 2.530 2.779 | root mean square 5.589 5.322 5.386 5.320
+LightGBM, loss augmented                                     node 30%           mean absolute 2.200 2.331 2.567 2.838 | root mean square 5.608 5.324 5.444 5.394
+LightGBM with neighbours                                     node 30%           mean absolute 2.209 2.316 2.490 2.735 | root mean square 5.586 5.317 5.372 5.312
+LightGBM with neighbours, loss augmented                     node 30%           mean absolute 2.192 2.333 2.524 2.803 | root mean square 5.593 5.353 5.440 5.403
+Gated recurrent network, temperature only                    node 30%           mean absolute 2.214 2.337 2.544 2.838 | root mean square 5.810 5.501 5.592 5.528
+Gated recurrent network, all sensors                         node 30%           mean absolute 2.174 2.302 2.521 2.831 | root mean square 5.614 5.318 5.402 5.357
+Long short-term memory                                       node 30%           mean absolute 2.221 2.352 2.574 2.872 | root mean square 5.769 5.472 5.591 5.546
+Temporal convolution network                                 node 30%           mean absolute 2.135 2.252 2.467 2.765 | root mean square 5.565 5.260 5.365 5.316
+DLinear                                                      node 30%           mean absolute 2.275 2.403 2.616 2.937 | root mean square 5.679 5.419 5.510 5.515
+TSMixer                                                      node 30%           mean absolute 2.205 2.337 2.555 2.856 | root mean square 5.708 5.423 5.524 5.476
+Transformer                                                  node 30%           mean absolute 2.232 2.348 2.559 2.871 | root mean square 5.760 5.449 5.538 5.505
+PatchTST                                                     node 30%           mean absolute 2.360 2.491 2.721 3.039 | root mean square 5.914 5.644 5.761 5.775
+iTransformer                                                 node 30%           mean absolute 2.231 2.378 2.593 2.935 | root mean square 5.591 5.343 5.445 5.455
+Recurrent network with decay                                 node 30%           mean absolute 2.205 2.339 2.555 2.862 | root mean square 5.725 5.433 5.527 5.490
+Graph WaveNet style                                          node 30%           mean absolute 1.909 2.018 2.225 2.510 | root mean square 5.260 4.871 4.978 4.909
+Cross zone recurrent network                                 node 30%           mean absolute 2.199 2.320 2.527 2.834 | root mean square 5.738 5.452 5.543 5.508
+Graph with shortcut                                          node 30%           mean absolute 1.880 1.983 2.198 2.491 | root mean square 5.313 4.906 5.009 4.945
+Ours, gated experts                                          node 30%           mean absolute 1.472 1.626 1.847 2.110 | root mean square 3.460 3.350 3.448 3.514
+Persistence                                                  node 50%           mean absolute 3.552 3.606 3.768 3.950 | root mean square 7.111 6.857 6.859 6.587
+Climatology                                                  node 50%           mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        node 50%           mean absolute 3.714 3.744 3.888 4.043 | root mean square 7.131 6.885 6.893 6.628
+LightGBM (boosted trees)                                     node 50%           mean absolute 3.525 3.560 3.689 3.803 | root mean square 7.108 6.844 6.822 6.486
+LightGBM, loss augmented                                     node 50%           mean absolute 3.468 3.534 3.742 3.848 | root mean square 7.105 6.863 6.903 6.561
+LightGBM with neighbours                                     node 50%           mean absolute 3.521 3.545 3.663 3.779 | root mean square 7.106 6.841 6.815 6.489
+LightGBM with neighbours, loss augmented                     node 50%           mean absolute 3.467 3.558 3.703 3.836 | root mean square 7.097 6.907 6.917 6.588
+Gated recurrent network, temperature only                    node 50%           mean absolute 3.525 3.588 3.734 3.881 | root mean square 7.360 7.094 7.104 6.736
+Gated recurrent network, all sensors                         node 50%           mean absolute 3.424 3.481 3.632 3.800 | root mean square 7.093 6.832 6.829 6.483
+Long short-term memory                                       node 50%           mean absolute 3.534 3.606 3.769 3.926 | root mean square 7.318 7.064 7.106 6.762
+Temporal convolution network                                 node 50%           mean absolute 3.378 3.427 3.588 3.745 | root mean square 7.039 6.766 6.799 6.447
+DLinear                                                      node 50%           mean absolute 3.623 3.670 3.819 4.010 | root mean square 7.236 6.979 6.989 6.729
+TSMixer                                                      node 50%           mean absolute 3.508 3.580 3.739 3.897 | root mean square 7.244 6.994 7.018 6.669
+Transformer                                                  node 50%           mean absolute 3.559 3.606 3.752 3.923 | root mean square 7.312 7.030 7.038 6.708
+PatchTST                                                     node 50%           mean absolute 3.768 3.845 4.004 4.207 | root mean square 7.549 7.312 7.334 7.096
+iTransformer                                                 node 50%           mean absolute 3.531 3.606 3.762 3.968 | root mean square 7.109 6.880 6.901 6.636
+Recurrent network with decay                                 node 50%           mean absolute 3.505 3.578 3.729 3.899 | root mean square 7.258 7.005 7.017 6.683
+Graph WaveNet style                                          node 50%           mean absolute 3.062 3.135 3.256 3.401 | root mean square 6.663 6.407 6.366 5.986
+Cross zone recurrent network                                 node 50%           mean absolute 3.512 3.580 3.728 3.898 | root mean square 7.284 7.043 7.055 6.729
+Graph with shortcut                                          node 50%           mean absolute 3.070 3.145 3.257 3.410 | root mean square 6.762 6.509 6.455 6.066
+Ours, gated experts                                          node 50%           mean absolute 2.357 2.486 2.598 2.803 | root mean square 4.479 4.548 4.392 4.421
+Persistence                                                  node 70%           mean absolute 4.815 4.882 4.928 4.975 | root mean square 8.263 8.216 8.145 7.774
+Climatology                                                  node 70%           mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        node 70%           mean absolute 4.910 4.962 4.997 5.028 | root mean square 8.273 8.228 8.161 7.792
+LightGBM (boosted trees)                                     node 70%           mean absolute 4.799 4.853 4.876 4.866 | root mean square 8.261 8.207 8.118 7.690
+LightGBM, loss augmented                                     node 70%           mean absolute 4.691 4.783 4.935 4.902 | root mean square 8.266 8.248 8.211 7.795
+LightGBM with neighbours                                     node 70%           mean absolute 4.797 4.846 4.863 4.864 | root mean square 8.259 8.204 8.113 7.705
+LightGBM with neighbours, loss augmented                     node 70%           mean absolute 4.694 4.822 4.888 4.913 | root mean square 8.250 8.303 8.229 7.840
+Gated recurrent network, temperature only                    node 70%           mean absolute 4.801 4.888 4.938 4.995 | root mean square 8.575 8.546 8.450 8.033
+Gated recurrent network, all sensors                         node 70%           mean absolute 4.624 4.712 4.751 4.818 | root mean square 8.250 8.216 8.108 7.700
+Long short-term memory                                       node 70%           mean absolute 4.808 4.905 4.977 5.044 | root mean square 8.524 8.502 8.450 8.055
+Temporal convolution network                                 node 70%           mean absolute 4.590 4.659 4.724 4.783 | root mean square 8.197 8.142 8.087 7.676
+DLinear                                                      node 70%           mean absolute 4.929 4.997 5.047 5.123 | root mean square 8.414 8.371 8.313 7.977
+TSMixer                                                      node 70%           mean absolute 4.767 4.865 4.933 4.993 | root mean square 8.435 8.413 8.345 7.940
+Transformer                                                  node 70%           mean absolute 4.843 4.908 4.956 5.037 | root mean square 8.518 8.461 8.372 7.987
+PatchTST                                                     node 70%           mean absolute 5.130 5.226 5.305 5.431 | root mean square 8.769 8.762 8.726 8.428
+iTransformer                                                 node 70%           mean absolute 4.790 4.890 4.948 5.036 | root mean square 8.264 8.255 8.204 7.866
+Recurrent network with decay                                 node 70%           mean absolute 4.763 4.862 4.914 4.996 | root mean square 8.452 8.431 8.345 7.959
+Graph WaveNet style                                          node 70%           mean absolute 4.361 4.420 4.455 4.514 | root mean square 7.961 7.895 7.786 7.403
+Cross zone recurrent network                                 node 70%           mean absolute 4.781 4.880 4.940 5.025 | root mean square 8.483 8.478 8.398 8.026
+Graph with shortcut                                          node 70%           mean absolute 4.454 4.505 4.545 4.599 | root mean square 8.133 8.067 7.951 7.552
+Ours, gated experts                                          node 70%           mean absolute 3.245 3.316 3.417 3.513 | root mean square 5.330 5.230 5.273 5.160
+Persistence                                                  node 90%           mean absolute 6.103 6.063 6.070 6.010 | root mean square 9.383 9.217 9.087 8.781
+Climatology                                                  node 90%           mean absolute 4.566 4.562 4.565 4.549 | root mean square 6.416 6.305 6.245 6.098
+Exponential smoothing                                        node 90%           mean absolute 6.136 6.091 6.092 6.029 | root mean square 9.386 9.221 9.092 8.787
+LightGBM (boosted trees)                                     node 90%           mean absolute 6.097 6.047 6.036 5.927 | root mean square 9.381 9.209 9.062 8.705
+LightGBM, loss augmented                                     node 90%           mean absolute 5.937 5.937 6.096 5.942 | root mean square 9.376 9.237 9.156 8.815
+LightGBM with neighbours                                     node 90%           mean absolute 6.096 6.043 6.030 5.951 | root mean square 9.379 9.207 9.061 8.733
+LightGBM with neighbours, loss augmented                     node 90%           mean absolute 5.940 5.984 6.038 5.982 | root mean square 9.358 9.300 9.182 8.881
+Gated recurrent network, temperature only                    node 90%           mean absolute 6.087 6.081 6.093 6.079 | root mean square 9.724 9.566 9.409 9.094
+Gated recurrent network, all sensors                         node 90%           mean absolute 5.857 5.842 5.840 5.826 | root mean square 9.358 9.193 9.024 8.710
+Long short-term memory                                       node 90%           mean absolute 6.092 6.097 6.134 6.127 | root mean square 9.665 9.518 9.408 9.115
+Temporal convolution network                                 node 90%           mean absolute 5.822 5.796 5.826 5.807 | root mean square 9.304 9.121 9.006 8.689
+DLinear                                                      node 90%           mean absolute 6.256 6.216 6.234 6.223 | root mean square 9.548 9.388 9.272 9.015
+TSMixer                                                      node 90%           mean absolute 6.042 6.048 6.081 6.064 | root mean square 9.567 9.421 9.292 8.979
+Transformer                                                  node 90%           mean absolute 6.142 6.103 6.113 6.123 | root mean square 9.660 9.474 9.321 9.036
+PatchTST                                                     node 90%           mean absolute 6.500 6.503 6.542 6.604 | root mean square 9.949 9.827 9.717 9.525
+iTransformer                                                 node 90%           mean absolute 6.080 6.078 6.107 6.103 | root mean square 9.384 9.258 9.152 8.892
+Recurrent network with decay                                 node 90%           mean absolute 6.037 6.042 6.055 6.064 | root mean square 9.587 9.440 9.291 9.006
+Graph WaveNet style                                          node 90%           mean absolute 5.782 5.734 5.746 5.703 | root mean square 9.195 9.058 8.868 8.582
+Cross zone recurrent network                                 node 90%           mean absolute 6.065 6.075 6.098 6.123 | root mean square 9.623 9.494 9.352 9.087
+Graph with shortcut                                          node 90%           mean absolute 6.022 5.977 5.980 5.893 | root mean square 9.444 9.327 9.124 8.800
+Ours, gated experts                                          node 90%           mean absolute 4.095 4.105 4.142 4.173 | root mean square 6.036 5.932 5.888 5.765
+
+================ Sensor groups removed ================
+all sensors                                                  natural            mean absolute 0.237 0.464 0.746 1.200 | root mean square 0.558 0.826 1.172 1.762
+without gas                                                  natural            mean absolute 0.238 0.470 0.761 1.231 | root mean square 0.538 0.818 1.179 1.787
+without particulate                                          natural            mean absolute 0.239 0.473 0.755 1.210 | root mean square 0.540 0.820 1.171 1.769
+without co2                                                  natural            mean absolute 0.234 0.462 0.743 1.193 | root mean square 0.536 0.810 1.159 1.747
+without camera                                               natural            mean absolute 0.231 0.463 0.750 1.211 | root mean square 0.525 0.806 1.164 1.768
+without node weather                                         natural            mean absolute 0.219 0.437 0.707 1.143 | root mean square 0.502 0.779 1.131 1.719
+temperature only                                             natural            mean absolute 0.209 0.417 0.680 1.104 | root mean square 0.466 0.742 1.092 1.677
+
+================ Unseen nodes ================
+Persistence                                                  zero shot          mean absolute 0.308 0.635 1.016 1.604 | root mean square 0.655 1.130 1.648 2.462
+Persistence                                                  fine tuned         mean absolute 0.308 0.635 1.016 1.604 | root mean square 0.655 1.130 1.648 2.462
+Climatology                                                  zero shot          mean absolute 6.373 6.337 6.293 6.187 | root mean square 8.680 8.656 8.616 8.506
+Climatology                                                  fine tuned         mean absolute 5.236 5.238 5.253 5.255 | root mean square 7.113 7.114 7.131 7.128
+Exponential smoothing                                        zero shot          mean absolute 0.678 0.945 1.275 1.814 | root mean square 1.122 1.504 1.973 2.735
+Exponential smoothing                                        fine tuned         mean absolute 0.678 0.945 1.275 1.814 | root mean square 1.122 1.504 1.973 2.735
+LightGBM (boosted trees)                                     zero shot          mean absolute 0.255 0.558 0.890 1.401 | root mean square 0.619 1.051 1.497 2.199
+LightGBM (boosted trees)                                     fine tuned         mean absolute 0.255 0.556 0.884 1.379 | root mean square 0.618 1.044 1.485 2.181
+LightGBM with neighbours                                     zero shot          mean absolute 0.247 0.528 0.843 1.347 | root mean square 0.593 0.994 1.431 2.154
+LightGBM with neighbours                                     fine tuned         mean absolute 0.245 0.524 0.834 1.332 | root mean square 0.591 0.985 1.417 2.129
+Gated recurrent network, temperature only                    zero shot          mean absolute 0.276 0.568 0.890 1.368 | root mean square 0.650 1.077 1.509 2.170
+Gated recurrent network, temperature only                    fine tuned         mean absolute 0.276 0.570 0.900 1.384 | root mean square 0.644 1.074 1.506 2.181
+Gated recurrent network, all sensors                         zero shot          mean absolute 0.340 0.661 1.014 1.560 | root mean square 0.732 1.166 1.608 2.326
+Gated recurrent network, all sensors                         fine tuned         mean absolute 0.329 0.629 0.966 1.480 | root mean square 0.737 1.133 1.553 2.249
+Long short-term memory                                       zero shot          mean absolute 0.302 0.609 0.963 1.486 | root mean square 0.657 1.103 1.566 2.277
+Long short-term memory                                       fine tuned         mean absolute 0.297 0.597 0.933 1.428 | root mean square 0.651 1.090 1.542 2.227
+Temporal convolution network                                 zero shot          mean absolute 0.290 0.590 0.933 1.467 | root mean square 0.655 1.083 1.535 2.240
+Temporal convolution network                                 fine tuned         mean absolute 0.291 0.588 0.926 1.441 | root mean square 0.664 1.099 1.541 2.229
+DLinear                                                      zero shot          mean absolute 0.281 0.585 0.934 1.466 | root mean square 0.644 1.083 1.568 2.292
+DLinear                                                      fine tuned         mean absolute 0.281 0.586 0.939 1.474 | root mean square 0.642 1.080 1.561 2.283
+TSMixer                                                      zero shot          mean absolute 0.285 0.585 0.926 1.434 | root mean square 0.634 1.066 1.522 2.211
+TSMixer                                                      fine tuned         mean absolute 0.286 0.588 0.925 1.427 | root mean square 0.646 1.084 1.526 2.200
+Transformer                                                  zero shot          mean absolute 0.277 0.573 0.913 1.445 | root mean square 0.620 1.051 1.501 2.196
+Transformer                                                  fine tuned         mean absolute 0.279 0.576 0.912 1.433 | root mean square 0.626 1.056 1.509 2.210
+PatchTST                                                     zero shot          mean absolute 0.295 0.597 0.943 1.480 | root mean square 0.652 1.081 1.539 2.253
+PatchTST                                                     fine tuned         mean absolute 0.301 0.602 0.946 1.454 | root mean square 0.673 1.090 1.540 2.238
+iTransformer                                                 zero shot          mean absolute 0.293 0.599 0.979 1.517 | root mean square 0.641 1.088 1.581 2.319
+iTransformer                                                 fine tuned         mean absolute 0.297 0.601 0.978 1.524 | root mean square 0.641 1.083 1.570 2.303
+Recurrent network with decay                                 zero shot          mean absolute 0.298 0.600 0.940 1.451 | root mean square 0.656 1.089 1.523 2.194
+Recurrent network with decay                                 fine tuned         mean absolute 0.297 0.598 0.931 1.429 | root mean square 0.668 1.105 1.538 2.206
+Graph WaveNet style                                          zero shot          mean absolute 0.279 0.561 0.895 1.399 | root mean square 0.589 1.000 1.445 2.163
+Graph WaveNet style                                          fine tuned         mean absolute 0.285 0.580 0.919 1.424 | root mean square 0.615 1.024 1.470 2.181
+Cross zone recurrent network                                 zero shot          mean absolute 0.310 0.595 0.946 1.481 | root mean square 0.649 1.048 1.502 2.220
+Cross zone recurrent network                                 fine tuned         mean absolute 0.273 0.559 0.887 1.383 | root mean square 0.593 1.000 1.437 2.131
+Graph with shortcut                                          zero shot          mean absolute 0.276 0.551 0.883 1.414 | root mean square 0.597 0.983 1.421 2.140
+Graph with shortcut                                          fine tuned         mean absolute 0.272 0.553 0.890 1.410 | root mean square 0.625 1.007 1.443 2.151
+Ours, gated experts                                          zero shot          mean absolute 0.278 0.552 0.886 1.371 | root mean square 0.597 0.983 1.419 2.107
+Ours, gated experts                                          fine tuned         mean absolute 0.274 0.556 0.896 1.362 | root mean square 0.627 1.009 1.445 2.115
+
+================ Temperature zones ================
+Persistence                                                  core               mean absolute 0.250 0.519 0.850 1.384 | root mean square 0.595 0.932 1.377 2.123
+Climatology                                                  core               mean absolute 4.728 4.712 4.703 4.680 | root mean square 6.686 6.558 6.479 6.323
+Exponential smoothing                                        core               mean absolute 0.572 0.799 1.092 1.571 | root mean square 0.959 1.281 1.695 2.371
+LightGBM (boosted trees)                                     core               mean absolute 0.194 0.428 0.715 1.167 | root mean square 0.557 0.827 1.192 1.812
+LightGBM, loss augmented                                     core               mean absolute 0.266 0.503 0.754 1.253 | root mean square 0.650 0.928 1.236 1.887
+LightGBM with neighbours                                     core               mean absolute 0.187 0.408 0.674 1.104 | root mean square 0.534 0.799 1.144 1.752
+LightGBM with neighbours, loss augmented                     core               mean absolute 0.249 0.479 0.735 1.200 | root mean square 0.618 0.871 1.201 1.823
+Gated recurrent network, temperature only                    core               mean absolute 0.206 0.436 0.715 1.172 | root mean square 0.558 0.829 1.189 1.818
+Gated recurrent network, all sensors                         core               mean absolute 0.268 0.512 0.817 1.304 | root mean square 0.833 1.071 1.402 2.001
+Long short-term memory                                       core               mean absolute 0.221 0.456 0.744 1.205 | root mean square 0.557 0.840 1.213 1.851
+Temporal convolution network                                 core               mean absolute 0.218 0.446 0.735 1.198 | root mean square 0.566 0.843 1.211 1.842
+DLinear                                                      core               mean absolute 0.218 0.461 0.759 1.262 | root mean square 0.587 0.881 1.264 1.934
+TSMixer                                                      core               mean absolute 0.225 0.459 0.748 1.219 | root mean square 0.573 0.860 1.236 1.877
+Transformer                                                  core               mean absolute 0.215 0.448 0.734 1.200 | root mean square 0.553 0.839 1.211 1.851
+PatchTST                                                     core               mean absolute 0.229 0.468 0.762 1.223 | root mean square 0.574 0.859 1.234 1.868
+iTransformer                                                 core               mean absolute 0.236 0.498 0.795 1.332 | root mean square 0.583 0.895 1.283 1.991
+Recurrent network with decay                                 core               mean absolute 0.224 0.464 0.759 1.226 | root mean square 0.574 0.859 1.236 1.873
+Graph WaveNet style                                          core               mean absolute 0.219 0.436 0.715 1.174 | root mean square 0.517 0.791 1.157 1.786
+Cross zone recurrent network                                 core               mean absolute 0.208 0.429 0.711 1.168 | root mean square 0.516 0.785 1.152 1.790
+Graph with shortcut                                          core               mean absolute 0.208 0.430 0.712 1.185 | root mean square 0.561 0.827 1.190 1.827
+Ours, gated experts                                          core               mean absolute 0.210 0.433 0.717 1.141 | root mean square 0.562 0.828 1.192 1.770
+Persistence                                                  enclosure          mean absolute 0.249 0.517 0.846 1.278 | root mean square 0.493 0.828 1.226 1.729
+Climatology                                                  enclosure          mean absolute 5.146 5.202 5.249 5.258 | root mean square 6.198 6.253 6.302 6.304
+Exponential smoothing                                        enclosure          mean absolute 0.541 0.761 1.022 1.406 | root mean square 0.821 1.110 1.437 1.884
+LightGBM (boosted trees)                                     enclosure          mean absolute 0.203 0.457 0.782 1.188 | root mean square 0.459 0.744 1.107 1.598
+LightGBM, loss augmented                                     enclosure          mean absolute 0.263 0.536 0.806 1.282 | root mean square 0.532 0.848 1.149 1.739
+LightGBM with neighbours                                     enclosure          mean absolute 0.188 0.411 0.693 1.091 | root mean square 0.398 0.650 0.998 1.470
+LightGBM with neighbours, loss augmented                     enclosure          mean absolute 0.238 0.504 0.748 1.160 | root mean square 0.475 0.756 1.050 1.576
+Gated recurrent network, temperature only                    enclosure          mean absolute 0.219 0.474 0.790 1.188 | root mean square 0.463 0.762 1.121 1.596
+Gated recurrent network, all sensors                         enclosure          mean absolute 0.247 0.522 0.843 1.286 | root mean square 0.477 0.800 1.181 1.718
+Long short-term memory                                       enclosure          mean absolute 0.232 0.490 0.806 1.224 | root mean square 0.460 0.773 1.148 1.670
+Temporal convolution network                                 enclosure          mean absolute 0.227 0.477 0.786 1.209 | root mean square 0.467 0.766 1.123 1.628
+DLinear                                                      enclosure          mean absolute 0.230 0.486 0.802 1.279 | root mean square 0.493 0.793 1.167 1.689
+TSMixer                                                      enclosure          mean absolute 0.235 0.494 0.805 1.226 | root mean square 0.467 0.779 1.139 1.636
+Transformer                                                  enclosure          mean absolute 0.234 0.494 0.810 1.231 | root mean square 0.474 0.781 1.145 1.644
+PatchTST                                                     enclosure          mean absolute 0.243 0.506 0.829 1.245 | root mean square 0.478 0.790 1.157 1.645
+iTransformer                                                 enclosure          mean absolute 0.248 0.515 0.821 1.260 | root mean square 0.488 0.818 1.181 1.706
+Recurrent network with decay                                 enclosure          mean absolute 0.242 0.510 0.825 1.238 | root mean square 0.475 0.798 1.169 1.653
+Graph WaveNet style                                          enclosure          mean absolute 0.217 0.454 0.766 1.162 | root mean square 0.368 0.670 1.067 1.541
+Cross zone recurrent network                                 enclosure          mean absolute 0.213 0.453 0.757 1.118 | root mean square 0.359 0.668 1.053 1.501
+Graph with shortcut                                          enclosure          mean absolute 0.200 0.429 0.741 1.122 | root mean square 0.344 0.638 1.032 1.500
+Ours, gated experts                                          enclosure          mean absolute 0.205 0.435 0.749 1.093 | root mean square 0.348 0.643 1.040 1.469
+Persistence                                                  shield             mean absolute 0.290 0.594 0.941 1.464 | root mean square 0.648 1.069 1.511 2.114
+Climatology                                                  shield             mean absolute 3.669 3.666 3.689 3.673 | root mean square 5.326 5.173 5.130 4.919
+Exponential smoothing                                        shield             mean absolute 0.608 0.862 1.170 1.662 | root mean square 0.982 1.338 1.736 2.332
+LightGBM (boosted trees)                                     shield             mean absolute 0.250 0.515 0.788 1.143 | root mean square 0.621 0.969 1.301 1.702
+LightGBM, loss augmented                                     shield             mean absolute 0.307 0.598 0.838 1.235 | root mean square 0.697 1.056 1.360 1.810
+LightGBM with neighbours                                     shield             mean absolute 0.232 0.463 0.700 1.022 | root mean square 0.557 0.846 1.121 1.509
+LightGBM with neighbours, loss augmented                     shield             mean absolute 0.281 0.560 0.766 1.115 | root mean square 0.639 0.924 1.183 1.600
+Gated recurrent network, temperature only                    shield             mean absolute 0.264 0.519 0.797 1.193 | root mean square 0.622 0.963 1.294 1.723
+Gated recurrent network, all sensors                         shield             mean absolute 0.290 0.562 0.850 1.256 | root mean square 0.676 1.020 1.352 1.787
+Long short-term memory                                       shield             mean absolute 0.273 0.542 0.825 1.215 | root mean square 0.623 0.989 1.330 1.761
+Temporal convolution network                                 shield             mean absolute 0.273 0.532 0.809 1.205 | root mean square 0.635 0.990 1.329 1.745
+DLinear                                                      shield             mean absolute 0.283 0.565 0.861 1.289 | root mean square 0.656 1.056 1.444 1.916
+TSMixer                                                      shield             mean absolute 0.269 0.537 0.813 1.203 | root mean square 0.629 1.001 1.344 1.767
+Transformer                                                  shield             mean absolute 0.265 0.532 0.811 1.210 | root mean square 0.617 0.978 1.331 1.757
+PatchTST                                                     shield             mean absolute 0.279 0.534 0.814 1.203 | root mean square 0.651 0.989 1.331 1.752
+iTransformer                                                 shield             mean absolute 0.294 0.591 0.886 1.371 | root mean square 0.642 1.045 1.427 1.948
+Recurrent network with decay                                 shield             mean absolute 0.274 0.539 0.818 1.211 | root mean square 0.628 0.986 1.324 1.739
+Graph WaveNet style                                          shield             mean absolute 0.236 0.451 0.684 1.057 | root mean square 0.459 0.741 1.014 1.473
+Cross zone recurrent network                                 shield             mean absolute 0.243 0.468 0.712 1.102 | root mean square 0.482 0.767 1.060 1.526
+Graph with shortcut                                          shield             mean absolute 0.223 0.432 0.664 1.031 | root mean square 0.445 0.721 1.001 1.447
+Ours, gated experts                                          shield             mean absolute 0.225 0.435 0.669 1.015 | root mean square 0.446 0.721 1.003 1.436
+
+================ Gate ablations ================
+Ours, gated experts without LightGBM with neighbOurs, gated experts natural            mean absolute 0.210 0.430 0.706 1.150 | root mean square 0.502 0.770 1.127 1.723
+Ours, gated experts without Cross zone recurrent network     natural            mean absolute 0.212 0.433 0.711 1.114 | root mean square 0.528 0.797 1.149 1.695
+Ours, gated experts without Graph with shortcut              natural            mean absolute 0.217 0.441 0.719 1.103 | root mean square 0.500 0.774 1.130 1.681
+Ours, gated experts without Climatology                      natural            mean absolute 0.193 0.410 0.678 1.110 | root mean square 0.492 0.756 1.101 1.691
+Ours, gated experts equal weights                            natural            mean absolute 1.190 1.269 1.403 1.652 | root mean square 1.680 1.756 1.918 2.235
+Ours, gated experts without LightGBM with neighbOurs, gated experts channel 10%        mean absolute 0.628 0.839 1.083 1.474 | root mean square 1.953 2.137 2.174 2.443
+Ours, gated experts without Cross zone recurrent network     channel 10%        mean absolute 0.631 0.844 1.088 1.446 | root mean square 1.967 2.151 2.189 2.429
+Ours, gated experts without Graph with shortcut              channel 10%        mean absolute 0.639 0.854 1.099 1.440 | root mean square 1.973 2.159 2.191 2.427
+Ours, gated experts without Climatology                      channel 10%        mean absolute 0.514 0.708 0.959 1.353 | root mean square 1.704 1.804 1.907 2.267
+Ours, gated experts without LightGBM with neighbOurs, gated experts channel 30%        mean absolute 1.470 1.642 1.825 2.154 | root mean square 3.480 3.431 3.482 3.596
+Ours, gated experts without Cross zone recurrent network     channel 30%        mean absolute 1.474 1.647 1.829 2.138 | root mean square 3.495 3.444 3.495 3.595
+Ours, gated experts without Graph with shortcut              channel 30%        mean absolute 1.489 1.663 1.846 2.139 | root mean square 3.509 3.465 3.510 3.601
+Ours, gated experts without Climatology                      channel 30%        mean absolute 1.271 1.441 1.616 1.966 | root mean square 3.403 3.558 3.408 3.534
+Ours, gated experts without LightGBM with neighbOurs, gated experts channel 50%        mean absolute 2.391 2.456 2.612 2.842 | root mean square 4.573 4.458 4.476 4.460
+Ours, gated experts without Cross zone recurrent network     channel 50%        mean absolute 2.395 2.461 2.617 2.839 | root mean square 4.586 4.469 4.486 4.465
+Ours, gated experts without Graph with shortcut              channel 50%        mean absolute 2.413 2.480 2.635 2.843 | root mean square 4.606 4.493 4.508 4.477
+Ours, gated experts without Climatology                      channel 50%        mean absolute 2.274 2.349 2.475 2.739 | root mean square 5.146 5.099 4.901 4.716
+Ours, gated experts without LightGBM with neighbOurs, gated experts channel 70%        mean absolute 3.202 3.264 3.378 3.497 | root mean square 5.270 5.134 5.209 5.107
+Ours, gated experts without Cross zone recurrent network     channel 70%        mean absolute 3.204 3.267 3.381 3.495 | root mean square 5.277 5.140 5.213 5.107
+Ours, gated experts without Graph with shortcut              channel 70%        mean absolute 3.220 3.281 3.396 3.499 | root mean square 5.300 5.164 5.238 5.119
+Ours, gated experts without Climatology                      channel 70%        mean absolute 3.506 3.569 3.643 3.832 | root mean square 6.799 6.696 6.576 6.557
+Ours, gated experts without LightGBM with neighbOurs, gated experts channel 90%        mean absolute 4.119 4.129 4.163 4.207 | root mean square 6.061 5.950 5.873 5.792
+Ours, gated experts without Cross zone recurrent network     channel 90%        mean absolute 4.119 4.130 4.164 4.204 | root mean square 6.062 5.950 5.873 5.787
+Ours, gated experts without Graph with shortcut              channel 90%        mean absolute 4.125 4.133 4.167 4.205 | root mean square 6.074 5.964 5.885 5.795
+Ours, gated experts without Climatology                      channel 90%        mean absolute 5.457 5.464 5.456 5.462 | root mean square 8.995 8.822 8.634 8.354
+Ours, gated experts without LightGBM with neighbOurs, gated experts node 10%           mean absolute 0.662 0.853 1.104 1.488 | root mean square 2.118 2.168 2.270 2.509
+Ours, gated experts without Cross zone recurrent network     node 10%           mean absolute 0.663 0.855 1.108 1.455 | root mean square 2.121 2.174 2.278 2.489
+Ours, gated experts without Graph with shortcut              node 10%           mean absolute 0.671 0.865 1.117 1.449 | root mean square 2.131 2.181 2.281 2.491
+Ours, gated experts without Climatology                      node 10%           mean absolute 0.748 0.948 1.191 1.562 | root mean square 2.940 3.059 3.098 3.243
+Ours, gated experts without LightGBM with neighbOurs, gated experts node 30%           mean absolute 1.472 1.624 1.844 2.135 | root mean square 3.461 3.348 3.446 3.523
+Ours, gated experts without Cross zone recurrent network     node 30%           mean absolute 1.471 1.624 1.845 2.108 | root mean square 3.457 3.347 3.445 3.510
+Ours, gated experts without Graph with shortcut              node 30%           mean absolute 1.485 1.638 1.860 2.108 | root mean square 3.482 3.368 3.466 3.524
+Ours, gated experts without Climatology                      node 30%           mean absolute 1.867 1.970 2.182 2.490 | root mean square 5.301 4.922 5.028 5.001
+Ours, gated experts without LightGBM with neighbOurs, gated experts node 50%           mean absolute 2.357 2.486 2.596 2.821 | root mean square 4.481 4.551 4.394 4.428
+Ours, gated experts without Cross zone recurrent network     node 50%           mean absolute 2.355 2.484 2.596 2.800 | root mean square 4.476 4.546 4.389 4.417
+Ours, gated experts without Graph with shortcut              node 50%           mean absolute 2.371 2.502 2.613 2.806 | root mean square 4.503 4.573 4.416 4.437
+Ours, gated experts without Climatology                      node 50%           mean absolute 3.044 3.108 3.242 3.425 | root mean square 6.748 6.490 6.474 6.140
+Ours, gated experts without LightGBM with neighbOurs, gated experts node 70%           mean absolute 3.246 3.317 3.416 3.524 | root mean square 5.335 5.236 5.278 5.166
+Ours, gated experts without Cross zone recurrent network     node 70%           mean absolute 3.243 3.314 3.414 3.510 | root mean square 5.328 5.228 5.270 5.155
+Ours, gated experts without Graph with shortcut              node 70%           mean absolute 3.262 3.334 3.433 3.524 | root mean square 5.360 5.260 5.302 5.181
+Ours, gated experts without Climatology                      node 70%           mean absolute 4.319 4.384 4.442 4.536 | root mean square 8.003 7.962 7.870 7.514
+Ours, gated experts without LightGBM with neighbOurs, gated experts node 90%           mean absolute 4.098 4.109 4.146 4.177 | root mean square 6.043 5.940 5.896 5.770
+Ours, gated experts without Cross zone recurrent network     node 90%           mean absolute 4.092 4.103 4.139 4.168 | root mean square 6.034 5.930 5.884 5.760
+Ours, gated experts without Graph with shortcut              node 90%           mean absolute 4.117 4.127 4.166 4.189 | root mean square 6.068 5.965 5.923 5.790
+Ours, gated experts without Climatology                      node 90%           mean absolute 5.664 5.643 5.663 5.680 | root mean square 9.202 9.067 8.899 8.641
+
+================ Graph ablations ================
+no cross node edges                                          natural            mean absolute 0.203 0.417 0.691 1.151 | root mean square 0.468 0.745 1.112 1.745
+shuffled neighbOurs, gated experts                           natural            mean absolute 0.208 0.426 0.702 1.150 | root mean square 0.526 0.794 1.153 1.757
+no zone edges                                                natural            mean absolute 0.219 0.453 0.741 1.198 | root mean square 0.551 0.834 1.195 1.784
+mean imputation                                              natural            mean absolute 0.270 0.535 0.862 1.367 | root mean square 0.596 0.929 1.338 1.987
+forward fill                                                 natural            mean absolute 0.248 0.493 0.792 1.276 | root mean square 0.588 0.892 1.271 1.897
+
+================ Paired tests (difference in error, negative is better) ================
+Ours, gated experts minus LightGBM (boosted trees)                                         5 minutes +0.0071  interval [-0.0006, +0.0184]  p 0.1974  collections 36
+Ours, gated experts minus LightGBM (boosted trees)                                         15 minutes -0.0129  interval [-0.0253, +0.0015]  p 0.0105  collections 36
+Ours, gated experts minus LightGBM (boosted trees)                                         30 minutes -0.0224  interval [-0.0436, +0.0032]  p 0.0295  collections 36
+Ours, gated experts minus LightGBM (boosted trees)                                         60 minutes -0.0498  interval [-0.0813, -0.0179]  p 0.0036  collections 35
+Ours, gated experts minus LightGBM, loss augmented                                         5 minutes -0.0611  interval [-0.0737, -0.0470]  p 0.0000  collections 36
+Ours, gated experts minus LightGBM, loss augmented                                         15 minutes -0.0898  interval [-0.1084, -0.0709]  p 0.0000  collections 36
+Ours, gated experts minus LightGBM, loss augmented                                         30 minutes -0.0624  interval [-0.0889, -0.0338]  p 0.0000  collections 36
+Ours, gated experts minus LightGBM, loss augmented                                         60 minutes -0.1371  interval [-0.1718, -0.1055]  p 0.0000  collections 35
+Ours, gated experts minus LightGBM with neighbours                                         5 minutes +0.0169  interval [+0.0094, +0.0277]  p 0.0000  collections 36
+Ours, gated experts minus LightGBM with neighbours                                         15 minutes +0.0156  interval [+0.0037, +0.0305]  p 0.0496  collections 36
+Ours, gated experts minus LightGBM with neighbours                                         30 minutes +0.0309  interval [+0.0101, +0.0550]  p 0.0409  collections 36
+Ours, gated experts minus LightGBM with neighbours                                         60 minutes +0.0268  interval [-0.0005, +0.0564]  p 0.2254  collections 35
+Ours, gated experts minus LightGBM with neighbours, loss augmented                         5 minutes -0.0420  interval [-0.0532, -0.0266]  p 0.0000  collections 36
+Ours, gated experts minus LightGBM with neighbours, loss augmented                         15 minutes -0.0621  interval [-0.0812, -0.0435]  p 0.0000  collections 36
+Ours, gated experts minus LightGBM with neighbours, loss augmented                         30 minutes -0.0308  interval [-0.0564, -0.0037]  p 0.0070  collections 36
+Ours, gated experts minus LightGBM with neighbours, loss augmented                         60 minutes -0.0670  interval [-0.1041, -0.0317]  p 0.0003  collections 35
+Ours, gated experts minus Gated recurrent network, temperature only                        5 minutes -0.0054  interval [-0.0134, +0.0060]  p 0.0009  collections 36
+Ours, gated experts minus Gated recurrent network, temperature only                        15 minutes -0.0210  interval [-0.0346, -0.0049]  p 0.0004  collections 36
+Ours, gated experts minus Gated recurrent network, temperature only                        30 minutes -0.0249  interval [-0.0468, +0.0008]  p 0.0105  collections 36
+Ours, gated experts minus Gated recurrent network, temperature only                        60 minutes -0.0617  interval [-0.0937, -0.0289]  p 0.0006  collections 35
+Ours, gated experts minus Gated recurrent network, all sensors                             5 minutes -0.0580  interval [-0.0819, -0.0377]  p 0.0000  collections 36
+Ours, gated experts minus Gated recurrent network, all sensors                             15 minutes -0.0889  interval [-0.1153, -0.0651]  p 0.0000  collections 36
+Ours, gated experts minus Gated recurrent network, all sensors                             30 minutes -0.1142  interval [-0.1447, -0.0857]  p 0.0000  collections 36
+Ours, gated experts minus Gated recurrent network, all sensors                             60 minutes -0.1789  interval [-0.2141, -0.1438]  p 0.0000  collections 35
+Ours, gated experts minus Long short-term memory                                           5 minutes -0.0190  interval [-0.0268, -0.0088]  p 0.0000  collections 36
+Ours, gated experts minus Long short-term memory                                           15 minutes -0.0412  interval [-0.0555, -0.0272]  p 0.0000  collections 36
+Ours, gated experts minus Long short-term memory                                           30 minutes -0.0529  interval [-0.0727, -0.0323]  p 0.0000  collections 36
+Ours, gated experts minus Long short-term memory                                           60 minutes -0.0931  interval [-0.1173, -0.0687]  p 0.0000  collections 35
+Ours, gated experts minus Temporal convolution network                                     5 minutes -0.0164  interval [-0.0240, -0.0059]  p 0.0000  collections 36
+Ours, gated experts minus Temporal convolution network                                     15 minutes -0.0311  interval [-0.0439, -0.0167]  p 0.0000  collections 36
+Ours, gated experts minus Temporal convolution network                                     30 minutes -0.0414  interval [-0.0614, -0.0186]  p 0.0003  collections 36
+Ours, gated experts minus Temporal convolution network                                     60 minutes -0.0852  interval [-0.1088, -0.0608]  p 0.0000  collections 35
+Ours, gated experts minus DLinear                                                          5 minutes -0.0185  interval [-0.0282, -0.0056]  p 0.0000  collections 36
+Ours, gated experts minus DLinear                                                          15 minutes -0.0487  interval [-0.0662, -0.0294]  p 0.0000  collections 36
+Ours, gated experts minus DLinear                                                          30 minutes -0.0701  interval [-0.1000, -0.0356]  p 0.0001  collections 36
+Ours, gated experts minus DLinear                                                          60 minutes -0.1531  interval [-0.2096, -0.0971]  p 0.0000  collections 35
+Ours, gated experts minus TSMixer                                                          5 minutes -0.0214  interval [-0.0307, -0.0099]  p 0.0000  collections 36
+Ours, gated experts minus TSMixer                                                          15 minutes -0.0427  interval [-0.0583, -0.0255]  p 0.0000  collections 36
+Ours, gated experts minus TSMixer                                                          30 minutes -0.0534  interval [-0.0781, -0.0261]  p 0.0001  collections 36
+Ours, gated experts minus TSMixer                                                          60 minutes -0.1019  interval [-0.1313, -0.0725]  p 0.0000  collections 35
+Ours, gated experts minus Transformer                                                      5 minutes -0.0133  interval [-0.0220, -0.0018]  p 0.0000  collections 36
+Ours, gated experts minus Transformer                                                      15 minutes -0.0333  interval [-0.0474, -0.0176]  p 0.0000  collections 36
+Ours, gated experts minus Transformer                                                      30 minutes -0.0432  interval [-0.0650, -0.0172]  p 0.0001  collections 36
+Ours, gated experts minus Transformer                                                      60 minutes -0.0890  interval [-0.1123, -0.0652]  p 0.0000  collections 35
+Ours, gated experts minus PatchTST                                                         5 minutes -0.0273  interval [-0.0363, -0.0169]  p 0.0000  collections 36
+Ours, gated experts minus PatchTST                                                         15 minutes -0.0495  interval [-0.0654, -0.0327]  p 0.0000  collections 36
+Ours, gated experts minus PatchTST                                                         30 minutes -0.0656  interval [-0.0894, -0.0413]  p 0.0000  collections 36
+Ours, gated experts minus PatchTST                                                         60 minutes -0.1066  interval [-0.1407, -0.0739]  p 0.0000  collections 35
+Ours, gated experts minus iTransformer                                                     5 minutes -0.0357  interval [-0.0442, -0.0252]  p 0.0000  collections 36
+Ours, gated experts minus iTransformer                                                     15 minutes -0.0831  interval [-0.1017, -0.0642]  p 0.0000  collections 36
+Ours, gated experts minus iTransformer                                                     30 minutes -0.1022  interval [-0.1310, -0.0716]  p 0.0000  collections 36
+Ours, gated experts minus iTransformer                                                     60 minutes -0.2179  interval [-0.2620, -0.1718]  p 0.0000  collections 35
+Ours, gated experts minus Recurrent network with decay                                     5 minutes -0.0226  interval [-0.0303, -0.0125]  p 0.0000  collections 36
+Ours, gated experts minus Recurrent network with decay                                     15 minutes -0.0481  interval [-0.0629, -0.0325]  p 0.0000  collections 36
+Ours, gated experts minus Recurrent network with decay                                     30 minutes -0.0639  interval [-0.0856, -0.0398]  p 0.0000  collections 36
+Ours, gated experts minus Recurrent network with decay                                     60 minutes -0.1092  interval [-0.1336, -0.0849]  p 0.0000  collections 35
+Ours, gated experts minus Graph WaveNet style                                              5 minutes -0.0097  interval [-0.0147, -0.0039]  p 0.0000  collections 36
+Ours, gated experts minus Graph WaveNet style                                              15 minutes -0.0071  interval [-0.0140, +0.0004]  p 0.0057  collections 36
+Ours, gated experts minus Graph WaveNet style                                              30 minutes -0.0028  interval [-0.0148, +0.0094]  p 0.2648  collections 36
+Ours, gated experts minus Graph WaveNet style                                              60 minutes -0.0373  interval [-0.0557, -0.0198]  p 0.0004  collections 35
+Ours, gated experts minus Cross zone recurrent network                                     5 minutes -0.0027  interval [-0.0094, +0.0069]  p 0.0007  collections 36
+Ours, gated experts minus Cross zone recurrent network                                     15 minutes -0.0046  interval [-0.0128, +0.0059]  p 0.0139  collections 36
+Ours, gated experts minus Cross zone recurrent network                                     30 minutes -0.0042  interval [-0.0172, +0.0107]  p 0.0797  collections 36
+Ours, gated experts minus Cross zone recurrent network                                     60 minutes -0.0371  interval [-0.0508, -0.0238]  p 0.0000  collections 35
+Ours, gated experts minus Graph with shortcut                                              5 minutes +0.0024  interval [+0.0016, +0.0031]  p 0.0000  collections 36
+Ours, gated experts minus Graph with shortcut                                              15 minutes +0.0033  interval [+0.0019, +0.0047]  p 0.0000  collections 36
+Ours, gated experts minus Graph with shortcut                                              30 minutes +0.0052  interval [+0.0027, +0.0077]  p 0.0009  collections 36
+Ours, gated experts minus Graph with shortcut                                              60 minutes -0.0375  interval [-0.0531, -0.0242]  p 0.0000  collections 35
+Graph with shortcut minus LightGBM (boosted trees)                                         5 minutes +0.0047  interval [-0.0028, +0.0157]  p 0.6028  collections 36
+Graph with shortcut minus LightGBM (boosted trees)                                         15 minutes -0.0162  interval [-0.0285, -0.0027]  p 0.0013  collections 36
+Graph with shortcut minus LightGBM (boosted trees)                                         30 minutes -0.0276  interval [-0.0477, -0.0038]  p 0.0070  collections 36
+Graph with shortcut minus LightGBM (boosted trees)                                         60 minutes -0.0123  interval [-0.0514, +0.0269]  p 0.4317  collections 35
+channel 30% Ours, gated experts minus LightGBM (boosted trees)                             5 minutes -0.6745  interval [-0.8879, -0.5019]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM (boosted trees)                             15 minutes -0.6707  interval [-0.8977, -0.4924]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM (boosted trees)                             30 minutes -0.6407  interval [-0.8420, -0.4642]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM (boosted trees)                             60 minutes -0.5994  interval [-0.7694, -0.4440]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus LightGBM, loss augmented                             5 minutes -0.4295  interval [-0.5794, -0.3025]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM, loss augmented                             15 minutes -0.3905  interval [-0.5505, -0.2610]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM, loss augmented                             30 minutes -0.5187  interval [-0.7017, -0.3565]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM, loss augmented                             60 minutes -0.4065  interval [-0.5280, -0.2951]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus LightGBM with neighbours                             5 minutes -0.6696  interval [-0.8823, -0.4987]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM with neighbours                             15 minutes -0.6540  interval [-0.8832, -0.4774]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM with neighbours                             30 minutes -0.6076  interval [-0.8082, -0.4336]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM with neighbours                             60 minutes -0.5562  interval [-0.7294, -0.3960]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus LightGBM with neighbours, loss augmented             5 minutes -0.4564  interval [-0.6206, -0.3202]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM with neighbours, loss augmented             15 minutes -0.3653  interval [-0.5174, -0.2465]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM with neighbours, loss augmented             30 minutes -0.3680  interval [-0.5247, -0.2310]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus LightGBM with neighbours, loss augmented             60 minutes -0.3442  interval [-0.4694, -0.2231]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus Gated recurrent network, temperature only            5 minutes -0.6877  interval [-0.8456, -0.5577]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Gated recurrent network, temperature only            15 minutes -0.6895  interval [-0.8597, -0.5514]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Gated recurrent network, temperature only            30 minutes -0.6526  interval [-0.8184, -0.5013]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Gated recurrent network, temperature only            60 minutes -0.6553  interval [-0.7993, -0.5195]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus Gated recurrent network, all sensors                 5 minutes -0.2537  interval [-0.3879, -0.1482]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Gated recurrent network, all sensors                 15 minutes -0.2605  interval [-0.3998, -0.1578]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Gated recurrent network, all sensors                 30 minutes -0.2555  interval [-0.3861, -0.1498]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Gated recurrent network, all sensors                 60 minutes -0.2881  interval [-0.3951, -0.2014]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus Long short-term memory                               5 minutes -0.4099  interval [-0.5374, -0.3097]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Long short-term memory                               15 minutes -0.4126  interval [-0.5425, -0.3149]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Long short-term memory                               30 minutes -0.4166  interval [-0.5407, -0.3140]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Long short-term memory                               60 minutes -0.4436  interval [-0.5465, -0.3602]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus Temporal convolution network                         5 minutes -0.3768  interval [-0.5213, -0.2619]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Temporal convolution network                         15 minutes -0.3768  interval [-0.5277, -0.2635]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Temporal convolution network                         30 minutes -0.3787  interval [-0.5087, -0.2678]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Temporal convolution network                         60 minutes -0.3901  interval [-0.4994, -0.3005]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus DLinear                                              5 minutes -0.7484  interval [-0.9478, -0.5856]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus DLinear                                              15 minutes -0.7516  interval [-0.9677, -0.5839]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus DLinear                                              30 minutes -0.7295  interval [-0.9280, -0.5550]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus DLinear                                              60 minutes -0.7641  interval [-0.9321, -0.6018]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus TSMixer                                              5 minutes -0.3408  interval [-0.4672, -0.2386]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus TSMixer                                              15 minutes -0.3638  interval [-0.5032, -0.2633]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus TSMixer                                              30 minutes -0.3447  interval [-0.4662, -0.2418]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus TSMixer                                              60 minutes -0.3858  interval [-0.4905, -0.2966]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus Transformer                                          5 minutes -0.4742  interval [-0.5892, -0.3816]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Transformer                                          15 minutes -0.4640  interval [-0.5908, -0.3694]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Transformer                                          30 minutes -0.4307  interval [-0.5458, -0.3365]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Transformer                                          60 minutes -0.4225  interval [-0.5159, -0.3425]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus PatchTST                                             5 minutes -0.5367  interval [-0.6725, -0.4258]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus PatchTST                                             15 minutes -0.5687  interval [-0.7103, -0.4635]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus PatchTST                                             30 minutes -0.5169  interval [-0.6443, -0.4157]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus PatchTST                                             60 minutes -0.5420  interval [-0.6471, -0.4589]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus iTransformer                                         5 minutes -0.6493  interval [-0.8410, -0.4920]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus iTransformer                                         15 minutes -0.6757  interval [-0.8811, -0.5167]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus iTransformer                                         30 minutes -0.6570  interval [-0.8427, -0.4971]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus iTransformer                                         60 minutes -0.7335  interval [-0.8894, -0.5780]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus Recurrent network with decay                         5 minutes -0.4834  interval [-0.6015, -0.3885]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Recurrent network with decay                         15 minutes -0.5119  interval [-0.6427, -0.4171]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Recurrent network with decay                         30 minutes -0.4912  interval [-0.5994, -0.3988]  p 0.0000  collections 36
+channel 30% Ours, gated experts minus Recurrent network with decay                         60 minutes -0.5155  interval [-0.6081, -0.4388]  p 0.0000  collections 35
+channel 30% Ours, gated experts minus Graph WaveNet style                                  5 minutes +0.2124  interval [+0.0401, +0.3548]  p 0.0009  collections 36
+channel 30% Ours, gated experts minus Graph WaveNet style                                  15 minutes +0.2209  interval [+0.0402, +0.3704]  p 0.0008  collections 36
+channel 30% Ours, gated experts minus Graph WaveNet style                                  30 minutes +0.2325  interval [+0.0677, +0.3749]  p 0.0005  collections 36
+channel 30% Ours, gated experts minus Graph WaveNet style                                  60 minutes +0.2074  interval [+0.0707, +0.3310]  p 0.0008  collections 35
+channel 30% Ours, gated experts minus Cross zone recurrent network                         5 minutes +0.0507  interval [-0.0180, +0.1165]  p 0.0115  collections 36
+channel 30% Ours, gated experts minus Cross zone recurrent network                         15 minutes +0.0325  interval [-0.0556, +0.1066]  p 0.0219  collections 36
+channel 30% Ours, gated experts minus Cross zone recurrent network                         30 minutes +0.0404  interval [-0.0383, +0.1107]  p 0.0229  collections 36
+channel 30% Ours, gated experts minus Cross zone recurrent network                         60 minutes +0.0028  interval [-0.0711, +0.0645]  p 0.4413  collections 35
+channel 30% Ours, gated experts minus Graph with shortcut                                  5 minutes +0.2769  interval [+0.1197, +0.4098]  p 0.0002  collections 36
+channel 30% Ours, gated experts minus Graph with shortcut                                  15 minutes +0.2763  interval [+0.1116, +0.4142]  p 0.0002  collections 36
+channel 30% Ours, gated experts minus Graph with shortcut                                  30 minutes +0.2838  interval [+0.1298, +0.4165]  p 0.0002  collections 36
+channel 30% Ours, gated experts minus Graph with shortcut                                  60 minutes +0.2371  interval [+0.0994, +0.3544]  p 0.0004  collections 35
+channel 50% Ours, gated experts minus LightGBM (boosted trees)                             5 minutes -1.1425  interval [-1.4651, -0.8574]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM (boosted trees)                             15 minutes -1.1043  interval [-1.4250, -0.8221]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM (boosted trees)                             30 minutes -1.0526  interval [-1.3494, -0.7859]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM (boosted trees)                             60 minutes -0.9644  interval [-1.2359, -0.7123]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus LightGBM, loss augmented                             5 minutes -0.7728  interval [-1.0153, -0.5423]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM, loss augmented                             15 minutes -0.7164  interval [-0.9557, -0.5086]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM, loss augmented                             30 minutes -0.8838  interval [-1.1446, -0.6514]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM, loss augmented                             60 minutes -0.6790  interval [-0.8814, -0.4783]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus LightGBM with neighbours                             5 minutes -1.1402  interval [-1.4621, -0.8541]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM with neighbours                             15 minutes -1.0935  interval [-1.4135, -0.8143]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM with neighbours                             30 minutes -1.0373  interval [-1.3356, -0.7733]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM with neighbours                             60 minutes -0.9544  interval [-1.2224, -0.7089]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus LightGBM with neighbours, loss augmented             5 minutes -0.8106  interval [-1.0630, -0.5739]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM with neighbours, loss augmented             15 minutes -0.7001  interval [-0.9246, -0.5068]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM with neighbours, loss augmented             30 minutes -0.6874  interval [-0.9106, -0.4772]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus LightGBM with neighbours, loss augmented             60 minutes -0.6476  interval [-0.8509, -0.4426]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus Gated recurrent network, temperature only            5 minutes -1.1413  interval [-1.3927, -0.9058]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Gated recurrent network, temperature only            15 minutes -1.1185  interval [-1.3725, -0.8950]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Gated recurrent network, temperature only            30 minutes -1.0697  interval [-1.3019, -0.8439]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Gated recurrent network, temperature only            60 minutes -1.0501  interval [-1.2694, -0.8279]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus Gated recurrent network, all sensors                 5 minutes -0.5025  interval [-0.7167, -0.3238]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Gated recurrent network, all sensors                 15 minutes -0.5008  interval [-0.7166, -0.3247]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Gated recurrent network, all sensors                 30 minutes -0.4451  interval [-0.6439, -0.2680]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Gated recurrent network, all sensors                 60 minutes -0.4764  interval [-0.6506, -0.3245]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus Long short-term memory                               5 minutes -0.7916  interval [-0.9714, -0.6351]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Long short-term memory                               15 minutes -0.7907  interval [-0.9696, -0.6337]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Long short-term memory                               30 minutes -0.7551  interval [-0.9188, -0.6030]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Long short-term memory                               60 minutes -0.7966  interval [-0.9475, -0.6691]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus Temporal convolution network                         5 minutes -0.6765  interval [-0.9041, -0.4817]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Temporal convolution network                         15 minutes -0.6536  interval [-0.8787, -0.4620]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Temporal convolution network                         30 minutes -0.6454  interval [-0.8461, -0.4627]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Temporal convolution network                         60 minutes -0.6569  interval [-0.8338, -0.4973]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus DLinear                                              5 minutes -1.2439  interval [-1.5392, -0.9736]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus DLinear                                              15 minutes -1.2139  interval [-1.5079, -0.9579]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus DLinear                                              30 minutes -1.1801  interval [-1.4596, -0.9230]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus DLinear                                              60 minutes -1.1644  interval [-1.4080, -0.9117]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus TSMixer                                              5 minutes -0.6849  interval [-0.8835, -0.5151]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus TSMixer                                              15 minutes -0.6974  interval [-0.8923, -0.5365]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus TSMixer                                              30 minutes -0.6558  interval [-0.8322, -0.4932]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus TSMixer                                              60 minutes -0.6778  interval [-0.8289, -0.5329]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus Transformer                                          5 minutes -0.8662  interval [-1.0347, -0.7196]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Transformer                                          15 minutes -0.8208  interval [-0.9951, -0.6735]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Transformer                                          30 minutes -0.7529  interval [-0.9076, -0.6109]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Transformer                                          60 minutes -0.7317  interval [-0.8645, -0.6086]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus PatchTST                                             5 minutes -0.9229  interval [-1.1227, -0.7482]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus PatchTST                                             15 minutes -0.9436  interval [-1.1411, -0.7741]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus PatchTST                                             30 minutes -0.8671  interval [-1.0515, -0.7040]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus PatchTST                                             60 minutes -0.8860  interval [-1.0341, -0.7555]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus iTransformer                                         5 minutes -1.0876  interval [-1.3823, -0.8218]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus iTransformer                                         15 minutes -1.0917  interval [-1.3776, -0.8402]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus iTransformer                                         30 minutes -1.0604  interval [-1.3233, -0.8146]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus iTransformer                                         60 minutes -1.0853  interval [-1.3166, -0.8476]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus Recurrent network with decay                         5 minutes -0.8852  interval [-1.0742, -0.7206]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Recurrent network with decay                         15 minutes -0.9041  interval [-1.0949, -0.7410]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Recurrent network with decay                         30 minutes -0.8529  interval [-1.0263, -0.7010]  p 0.0000  collections 36
+channel 50% Ours, gated experts minus Recurrent network with decay                         60 minutes -0.8582  interval [-1.0152, -0.7197]  p 0.0000  collections 35
+channel 50% Ours, gated experts minus Graph WaveNet style                                  5 minutes +0.1840  interval [-0.0943, +0.4266]  p 0.0393  collections 36
+channel 50% Ours, gated experts minus Graph WaveNet style                                  15 minutes +0.1902  interval [-0.0931, +0.4362]  p 0.0460  collections 36
+channel 50% Ours, gated experts minus Graph WaveNet style                                  30 minutes +0.2075  interval [-0.0460, +0.4489]  p 0.0442  collections 36
+channel 50% Ours, gated experts minus Graph WaveNet style                                  60 minutes +0.1916  interval [-0.0451, +0.4034]  p 0.0387  collections 35
+channel 50% Ours, gated experts minus Cross zone recurrent network                         5 minutes -0.1120  interval [-0.2671, +0.0215]  p 0.4140  collections 36
+channel 50% Ours, gated experts minus Cross zone recurrent network                         15 minutes -0.1417  interval [-0.3085, +0.0022]  p 0.2716  collections 36
+channel 50% Ours, gated experts minus Cross zone recurrent network                         30 minutes -0.1100  interval [-0.2489, +0.0251]  p 0.2204  collections 36
+channel 50% Ours, gated experts minus Cross zone recurrent network                         60 minutes -0.1460  interval [-0.2724, -0.0369]  p 0.0438  collections 35
+channel 50% Ours, gated experts minus Graph with shortcut                                  5 minutes +0.2821  interval [+0.0114, +0.5134]  p 0.0078  collections 36
+channel 50% Ours, gated experts minus Graph with shortcut                                  15 minutes +0.2600  interval [-0.0256, +0.5002]  p 0.0146  collections 36
+channel 50% Ours, gated experts minus Graph with shortcut                                  30 minutes +0.2900  interval [+0.0508, +0.5254]  p 0.0063  collections 36
+channel 50% Ours, gated experts minus Graph with shortcut                                  60 minutes +0.2420  interval [+0.0125, +0.4462]  p 0.0151  collections 35
+node 30% Ours, gated experts minus LightGBM (boosted trees)                                5 minutes -0.7436  interval [-0.9782, -0.5522]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM (boosted trees)                                15 minutes -0.7087  interval [-0.9172, -0.5339]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM (boosted trees)                                30 minutes -0.6831  interval [-0.8915, -0.4983]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM (boosted trees)                                60 minutes -0.6688  interval [-0.8594, -0.4917]  p 0.0000  collections 35
+node 30% Ours, gated experts minus LightGBM, loss augmented                                5 minutes -0.7277  interval [-0.9481, -0.5355]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM, loss augmented                                15 minutes -0.7047  interval [-0.8842, -0.5489]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM, loss augmented                                30 minutes -0.7202  interval [-0.9210, -0.5352]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM, loss augmented                                60 minutes -0.7272  interval [-0.9005, -0.5617]  p 0.0000  collections 35
+node 30% Ours, gated experts minus LightGBM with neighbours                                5 minutes -0.7369  interval [-0.9710, -0.5450]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM with neighbours                                15 minutes -0.6900  interval [-0.8986, -0.5184]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM with neighbours                                30 minutes -0.6435  interval [-0.8528, -0.4580]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM with neighbours                                60 minutes -0.6245  interval [-0.8148, -0.4498]  p 0.0000  collections 35
+node 30% Ours, gated experts minus LightGBM with neighbours, loss augmented                5 minutes -0.7199  interval [-0.9436, -0.5264]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM with neighbours, loss augmented                15 minutes -0.7071  interval [-0.8848, -0.5535]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM with neighbours, loss augmented                30 minutes -0.6775  interval [-0.8760, -0.4939]  p 0.0000  collections 36
+node 30% Ours, gated experts minus LightGBM with neighbours, loss augmented                60 minutes -0.6925  interval [-0.8669, -0.5293]  p 0.0000  collections 35
+node 30% Ours, gated experts minus Gated recurrent network, temperature only               5 minutes -0.7417  interval [-0.9446, -0.5683]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Gated recurrent network, temperature only               15 minutes -0.7109  interval [-0.8715, -0.5712]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Gated recurrent network, temperature only               30 minutes -0.6970  interval [-0.8770, -0.5267]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Gated recurrent network, temperature only               60 minutes -0.7274  interval [-0.8928, -0.5660]  p 0.0000  collections 35
+node 30% Ours, gated experts minus Gated recurrent network, all sensors                    5 minutes -0.7017  interval [-0.9114, -0.5203]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Gated recurrent network, all sensors                    15 minutes -0.6761  interval [-0.8491, -0.5265]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Gated recurrent network, all sensors                    30 minutes -0.6740  interval [-0.8597, -0.5032]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Gated recurrent network, all sensors                    60 minutes -0.7204  interval [-0.8913, -0.5637]  p 0.0000  collections 35
+node 30% Ours, gated experts minus Long short-term memory                                  5 minutes -0.7491  interval [-0.9480, -0.5746]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Long short-term memory                                  15 minutes -0.7263  interval [-0.8833, -0.5894]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Long short-term memory                                  30 minutes -0.7269  interval [-0.9000, -0.5585]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Long short-term memory                                  60 minutes -0.7615  interval [-0.9235, -0.6090]  p 0.0000  collections 35
+node 30% Ours, gated experts minus Temporal convolution network                            5 minutes -0.6632  interval [-0.8793, -0.4763]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Temporal convolution network                            15 minutes -0.6266  interval [-0.8115, -0.4673]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Temporal convolution network                            30 minutes -0.6208  interval [-0.8146, -0.4395]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Temporal convolution network                            60 minutes -0.6543  interval [-0.8320, -0.4812]  p 0.0000  collections 35
+node 30% Ours, gated experts minus DLinear                                                 5 minutes -0.8025  interval [-1.0253, -0.6150]  p 0.0000  collections 36
+node 30% Ours, gated experts minus DLinear                                                 15 minutes -0.7772  interval [-0.9707, -0.6167]  p 0.0000  collections 36
+node 30% Ours, gated experts minus DLinear                                                 30 minutes -0.7693  interval [-0.9719, -0.5836]  p 0.0000  collections 36
+node 30% Ours, gated experts minus DLinear                                                 60 minutes -0.8262  interval [-1.0087, -0.6460]  p 0.0000  collections 35
+node 30% Ours, gated experts minus TSMixer                                                 5 minutes -0.7324  interval [-0.9341, -0.5595]  p 0.0000  collections 36
+node 30% Ours, gated experts minus TSMixer                                                 15 minutes -0.7114  interval [-0.8741, -0.5688]  p 0.0000  collections 36
+node 30% Ours, gated experts minus TSMixer                                                 30 minutes -0.7087  interval [-0.8824, -0.5399]  p 0.0000  collections 36
+node 30% Ours, gated experts minus TSMixer                                                 60 minutes -0.7454  interval [-0.9097, -0.5876]  p 0.0000  collections 35
+node 30% Ours, gated experts minus Transformer                                             5 minutes -0.7596  interval [-0.9559, -0.5860]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Transformer                                             15 minutes -0.7224  interval [-0.8865, -0.5805]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Transformer                                             30 minutes -0.7129  interval [-0.8903, -0.5447]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Transformer                                             60 minutes -0.7603  interval [-0.9225, -0.6031]  p 0.0000  collections 35
+node 30% Ours, gated experts minus PatchTST                                                5 minutes -0.8880  interval [-1.0882, -0.7249]  p 0.0000  collections 36
+node 30% Ours, gated experts minus PatchTST                                                15 minutes -0.8649  interval [-1.0266, -0.7296]  p 0.0000  collections 36
+node 30% Ours, gated experts minus PatchTST                                                30 minutes -0.8749  interval [-1.0453, -0.7270]  p 0.0000  collections 36
+node 30% Ours, gated experts minus PatchTST                                                60 minutes -0.9288  interval [-1.0851, -0.8015]  p 0.0000  collections 35
+node 30% Ours, gated experts minus iTransformer                                            5 minutes -0.7586  interval [-0.9873, -0.5671]  p 0.0000  collections 36
+node 30% Ours, gated experts minus iTransformer                                            15 minutes -0.7525  interval [-0.9501, -0.5861]  p 0.0000  collections 36
+node 30% Ours, gated experts minus iTransformer                                            30 minutes -0.7469  interval [-0.9519, -0.5584]  p 0.0000  collections 36
+node 30% Ours, gated experts minus iTransformer                                            60 minutes -0.8248  interval [-1.0113, -0.6395]  p 0.0000  collections 35
+node 30% Ours, gated experts minus Recurrent network with decay                            5 minutes -0.7332  interval [-0.9356, -0.5588]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Recurrent network with decay                            15 minutes -0.7129  interval [-0.8744, -0.5718]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Recurrent network with decay                            30 minutes -0.7085  interval [-0.8849, -0.5368]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Recurrent network with decay                            60 minutes -0.7520  interval [-0.9164, -0.5982]  p 0.0000  collections 35
+node 30% Ours, gated experts minus Graph WaveNet style                                     5 minutes -0.4366  interval [-0.6891, -0.2189]  p 0.0004  collections 36
+node 30% Ours, gated experts minus Graph WaveNet style                                     15 minutes -0.3919  interval [-0.6019, -0.2147]  p 0.0003  collections 36
+node 30% Ours, gated experts minus Graph WaveNet style                                     30 minutes -0.3782  interval [-0.5962, -0.1725]  p 0.0005  collections 36
+node 30% Ours, gated experts minus Graph WaveNet style                                     60 minutes -0.3991  interval [-0.5979, -0.2109]  p 0.0002  collections 35
+node 30% Ours, gated experts minus Cross zone recurrent network                            5 minutes -0.7269  interval [-0.9225, -0.5570]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Cross zone recurrent network                            15 minutes -0.6939  interval [-0.8527, -0.5575]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Cross zone recurrent network                            30 minutes -0.6806  interval [-0.8548, -0.5161]  p 0.0000  collections 36
+node 30% Ours, gated experts minus Cross zone recurrent network                            60 minutes -0.7235  interval [-0.8817, -0.5774]  p 0.0000  collections 35
+node 30% Ours, gated experts minus Graph with shortcut                                     5 minutes -0.4078  interval [-0.6628, -0.1905]  p 0.0010  collections 36
+node 30% Ours, gated experts minus Graph with shortcut                                     15 minutes -0.3573  interval [-0.5640, -0.1784]  p 0.0007  collections 36
+node 30% Ours, gated experts minus Graph with shortcut                                     30 minutes -0.3511  interval [-0.5691, -0.1484]  p 0.0011  collections 36
+node 30% Ours, gated experts minus Graph with shortcut                                     60 minutes -0.3809  interval [-0.5831, -0.1908]  p 0.0008  collections 35
+node 50% Ours, gated experts minus LightGBM (boosted trees)                                5 minutes -1.1679  interval [-1.4919, -0.8824]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM (boosted trees)                                15 minutes -1.0733  interval [-1.3873, -0.8079]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM (boosted trees)                                30 minutes -1.0902  interval [-1.4015, -0.8189]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM (boosted trees)                                60 minutes -0.9997  interval [-1.2600, -0.7655]  p 0.0000  collections 35
+node 50% Ours, gated experts minus LightGBM, loss augmented                                5 minutes -1.1106  interval [-1.4074, -0.8408]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM, loss augmented                                15 minutes -1.0474  interval [-1.3322, -0.8005]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM, loss augmented                                30 minutes -1.1434  interval [-1.4279, -0.8886]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM, loss augmented                                60 minutes -1.0450  interval [-1.2727, -0.8189]  p 0.0000  collections 35
+node 50% Ours, gated experts minus LightGBM with neighbours                                5 minutes -1.1639  interval [-1.4887, -0.8779]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM with neighbours                                15 minutes -1.0589  interval [-1.3752, -0.7936]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM with neighbours                                30 minutes -1.0647  interval [-1.3746, -0.7940]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM with neighbours                                60 minutes -0.9760  interval [-1.2335, -0.7452]  p 0.0000  collections 35
+node 50% Ours, gated experts minus LightGBM with neighbours, loss augmented                5 minutes -1.1104  interval [-1.4079, -0.8420]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM with neighbours, loss augmented                15 minutes -1.0714  interval [-1.3480, -0.8327]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM with neighbours, loss augmented                30 minutes -1.1051  interval [-1.3801, -0.8519]  p 0.0000  collections 36
+node 50% Ours, gated experts minus LightGBM with neighbours, loss augmented                60 minutes -1.0328  interval [-1.2605, -0.8092]  p 0.0000  collections 35
+node 50% Ours, gated experts minus Gated recurrent network, temperature only               5 minutes -1.1679  interval [-1.4112, -0.9432]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Gated recurrent network, temperature only               15 minutes -1.1014  interval [-1.3493, -0.8850]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Gated recurrent network, temperature only               30 minutes -1.1361  interval [-1.3777, -0.9100]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Gated recurrent network, temperature only               60 minutes -1.0782  interval [-1.2852, -0.8769]  p 0.0000  collections 35
+node 50% Ours, gated experts minus Gated recurrent network, all sensors                    5 minutes -1.0666  interval [-1.3433, -0.8123]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Gated recurrent network, all sensors                    15 minutes -0.9951  interval [-1.2696, -0.7512]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Gated recurrent network, all sensors                    30 minutes -1.0337  interval [-1.3048, -0.7768]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Gated recurrent network, all sensors                    60 minutes -0.9970  interval [-1.2282, -0.7813]  p 0.0000  collections 35
+node 50% Ours, gated experts minus Long short-term memory                                  5 minutes -1.1771  interval [-1.4238, -0.9502]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Long short-term memory                                  15 minutes -1.1201  interval [-1.3638, -0.9104]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Long short-term memory                                  30 minutes -1.1702  interval [-1.4099, -0.9471]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Long short-term memory                                  60 minutes -1.1228  interval [-1.3247, -0.9321]  p 0.0000  collections 35
+node 50% Ours, gated experts minus Temporal convolution network                            5 minutes -1.0209  interval [-1.3024, -0.7651]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Temporal convolution network                            15 minutes -0.9412  interval [-1.2254, -0.6911]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Temporal convolution network                            30 minutes -0.9897  interval [-1.2649, -0.7232]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Temporal convolution network                            60 minutes -0.9415  interval [-1.1843, -0.7124]  p 0.0000  collections 35
+node 50% Ours, gated experts minus DLinear                                                 5 minutes -1.2658  interval [-1.5645, -0.9994]  p 0.0000  collections 36
+node 50% Ours, gated experts minus DLinear                                                 15 minutes -1.1833  interval [-1.4760, -0.9368]  p 0.0000  collections 36
+node 50% Ours, gated experts minus DLinear                                                 30 minutes -1.2208  interval [-1.5098, -0.9601]  p 0.0000  collections 36
+node 50% Ours, gated experts minus DLinear                                                 60 minutes -1.2068  interval [-1.4417, -0.9779]  p 0.0000  collections 35
+node 50% Ours, gated experts minus TSMixer                                                 5 minutes -1.1511  interval [-1.4051, -0.9196]  p 0.0000  collections 36
+node 50% Ours, gated experts minus TSMixer                                                 15 minutes -1.0936  interval [-1.3432, -0.8747]  p 0.0000  collections 36
+node 50% Ours, gated experts minus TSMixer                                                 30 minutes -1.1411  interval [-1.3871, -0.9089]  p 0.0000  collections 36
+node 50% Ours, gated experts minus TSMixer                                                 60 minutes -1.0933  interval [-1.3010, -0.8872]  p 0.0000  collections 35
+node 50% Ours, gated experts minus Transformer                                             5 minutes -1.2022  interval [-1.4542, -0.9808]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Transformer                                             15 minutes -1.1200  interval [-1.3726, -0.9014]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Transformer                                             30 minutes -1.1540  interval [-1.4012, -0.9174]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Transformer                                             60 minutes -1.1198  interval [-1.3256, -0.9135]  p 0.0000  collections 35
+node 50% Ours, gated experts minus PatchTST                                                5 minutes -1.4105  interval [-1.6629, -1.1820]  p 0.0000  collections 36
+node 50% Ours, gated experts minus PatchTST                                                15 minutes -1.3583  interval [-1.6059, -1.1481]  p 0.0000  collections 36
+node 50% Ours, gated experts minus PatchTST                                                30 minutes -1.4056  interval [-1.6454, -1.1987]  p 0.0000  collections 36
+node 50% Ours, gated experts minus PatchTST                                                60 minutes -1.4038  interval [-1.5948, -1.2326]  p 0.0000  collections 35
+node 50% Ours, gated experts minus iTransformer                                            5 minutes -1.1739  interval [-1.4808, -0.8962]  p 0.0000  collections 36
+node 50% Ours, gated experts minus iTransformer                                            15 minutes -1.1201  interval [-1.4191, -0.8672]  p 0.0000  collections 36
+node 50% Ours, gated experts minus iTransformer                                            30 minutes -1.1634  interval [-1.4574, -0.8965]  p 0.0000  collections 36
+node 50% Ours, gated experts minus iTransformer                                            60 minutes -1.1645  interval [-1.4033, -0.9299]  p 0.0000  collections 35
+node 50% Ours, gated experts minus Recurrent network with decay                            5 minutes -1.1481  interval [-1.3982, -0.9178]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Recurrent network with decay                            15 minutes -1.0918  interval [-1.3409, -0.8767]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Recurrent network with decay                            30 minutes -1.1307  interval [-1.3751, -0.9020]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Recurrent network with decay                            60 minutes -1.0956  interval [-1.3005, -0.9007]  p 0.0000  collections 35
+node 50% Ours, gated experts minus Graph WaveNet style                                     5 minutes -0.7054  interval [-1.0346, -0.4130]  p 0.0001  collections 36
+node 50% Ours, gated experts minus Graph WaveNet style                                     15 minutes -0.6487  interval [-0.9716, -0.3699]  p 0.0001  collections 36
+node 50% Ours, gated experts minus Graph WaveNet style                                     30 minutes -0.6576  interval [-0.9783, -0.3593]  p 0.0002  collections 36
+node 50% Ours, gated experts minus Graph WaveNet style                                     60 minutes -0.5982  interval [-0.8794, -0.3283]  p 0.0003  collections 35
+node 50% Ours, gated experts minus Cross zone recurrent network                            5 minutes -1.1551  interval [-1.4009, -0.9290]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Cross zone recurrent network                            15 minutes -1.0937  interval [-1.3337, -0.8885]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Cross zone recurrent network                            30 minutes -1.1296  interval [-1.3668, -0.9113]  p 0.0000  collections 36
+node 50% Ours, gated experts minus Cross zone recurrent network                            60 minutes -1.0951  interval [-1.2919, -0.9066]  p 0.0000  collections 35
+node 50% Ours, gated experts minus Graph with shortcut                                     5 minutes -0.7126  interval [-1.0479, -0.4121]  p 0.0001  collections 36
+node 50% Ours, gated experts minus Graph with shortcut                                     15 minutes -0.6584  interval [-0.9883, -0.3663]  p 0.0001  collections 36
+node 50% Ours, gated experts minus Graph with shortcut                                     30 minutes -0.6588  interval [-0.9848, -0.3553]  p 0.0001  collections 36
+node 50% Ours, gated experts minus Graph with shortcut                                     60 minutes -0.6070  interval [-0.8993, -0.3289]  p 0.0002  collections 35
+all sensors minus Graph WaveNet style                                                      5 minutes +0.0147  interval [+0.0063, +0.0239]  p 0.0011  collections 36
+all sensors minus Graph WaveNet style                                                      15 minutes +0.0234  interval [+0.0130, +0.0348]  p 0.0002  collections 36
+all sensors minus Graph WaveNet style                                                      30 minutes +0.0326  interval [+0.0172, +0.0492]  p 0.0002  collections 36
+all sensors minus Graph WaveNet style                                                      60 minutes +0.0480  interval [+0.0229, +0.0745]  p 0.0024  collections 35
+without gas minus all sensors                                                              5 minutes +0.0009  interval [-0.0021, +0.0039]  p 0.3303  collections 36
+without gas minus all sensors                                                              15 minutes +0.0058  interval [+0.0007, +0.0106]  p 0.0393  collections 36
+without gas minus all sensors                                                              30 minutes +0.0150  interval [+0.0088, +0.0213]  p 0.0001  collections 36
+without gas minus all sensors                                                              60 minutes +0.0301  interval [+0.0195, +0.0403]  p 0.0000  collections 35
+without particulate minus all sensors                                                      5 minutes +0.0027  interval [-0.0004, +0.0057]  p 0.1115  collections 36
+without particulate minus all sensors                                                      15 minutes +0.0096  interval [+0.0044, +0.0144]  p 0.0014  collections 36
+without particulate minus all sensors                                                      30 minutes +0.0092  interval [+0.0040, +0.0148]  p 0.0037  collections 36
+without particulate minus all sensors                                                      60 minutes +0.0099  interval [+0.0035, +0.0156]  p 0.0007  collections 35
+without co2 minus all sensors                                                              5 minutes -0.0022  interval [-0.0059, +0.0011]  p 0.5291  collections 36
+without co2 minus all sensors                                                              15 minutes -0.0021  interval [-0.0064, +0.0020]  p 0.9443  collections 36
+without co2 minus all sensors                                                              30 minutes -0.0027  interval [-0.0080, +0.0027]  p 0.7621  collections 36
+without co2 minus all sensors                                                              60 minutes -0.0073  interval [-0.0159, +0.0008]  p 0.2449  collections 35
+without camera minus all sensors                                                           5 minutes -0.0055  interval [-0.0115, -0.0005]  p 0.8099  collections 36
+without camera minus all sensors                                                           15 minutes -0.0010  interval [-0.0078, +0.0050]  p 0.5393  collections 36
+without camera minus all sensors                                                           30 minutes +0.0042  interval [-0.0030, +0.0116]  p 0.2264  collections 36
+without camera minus all sensors                                                           60 minutes +0.0106  interval [+0.0004, +0.0206]  p 0.0371  collections 35
+without node weather minus all sensors                                                     5 minutes -0.0178  interval [-0.0262, -0.0106]  p 0.0000  collections 36
+without node weather minus all sensors                                                     15 minutes -0.0269  interval [-0.0385, -0.0153]  p 0.0000  collections 36
+without node weather minus all sensors                                                     30 minutes -0.0393  interval [-0.0594, -0.0206]  p 0.0011  collections 36
+without node weather minus all sensors                                                     60 minutes -0.0570  interval [-0.0941, -0.0207]  p 0.0096  collections 35
+temperature only minus all sensors                                                         5 minutes -0.0275  interval [-0.0367, -0.0196]  p 0.0000  collections 36
+temperature only minus all sensors                                                         15 minutes -0.0469  interval [-0.0598, -0.0345]  p 0.0000  collections 36
+temperature only minus all sensors                                                         30 minutes -0.0666  interval [-0.0888, -0.0455]  p 0.0000  collections 36
+temperature only minus all sensors                                                         60 minutes -0.0960  interval [-0.1389, -0.0550]  p 0.0000  collections 35
+no cross node edges minus Graph with shortcut                                              5 minutes -0.0065  interval [-0.0167, -0.0000]  p 0.2325  collections 36
+no cross node edges minus Graph with shortcut                                              15 minutes -0.0133  interval [-0.0249, -0.0051]  p 0.0004  collections 36
+no cross node edges minus Graph with shortcut                                              30 minutes -0.0143  interval [-0.0307, -0.0008]  p 0.0577  collections 36
+no cross node edges minus Graph with shortcut                                              60 minutes -0.0019  interval [-0.0261, +0.0217]  p 0.8146  collections 35
+shuffled neighbOurs, gated experts minus Graph with shortcut                               5 minutes -0.0017  interval [-0.0037, +0.0004]  p 0.0884  collections 36
+shuffled neighbOurs, gated experts minus Graph with shortcut                               15 minutes -0.0041  interval [-0.0088, +0.0009]  p 0.0260  collections 36
+shuffled neighbOurs, gated experts minus Graph with shortcut                               30 minutes -0.0032  interval [-0.0128, +0.0064]  p 0.2030  collections 36
+shuffled neighbOurs, gated experts minus Graph with shortcut                               60 minutes -0.0023  interval [-0.0202, +0.0161]  p 0.6101  collections 35
+no zone edges minus Graph with shortcut                                                    5 minutes +0.0092  interval [+0.0003, +0.0158]  p 0.0000  collections 36
+no zone edges minus Graph with shortcut                                                    15 minutes +0.0227  interval [+0.0106, +0.0329]  p 0.0000  collections 36
+no zone edges minus Graph with shortcut                                                    30 minutes +0.0354  interval [+0.0197, +0.0497]  p 0.0000  collections 36
+no zone edges minus Graph with shortcut                                                    60 minutes +0.0450  interval [+0.0261, +0.0629]  p 0.0000  collections 35
+mean imputation minus Graph with shortcut                                                  5 minutes +0.0597  interval [+0.0464, +0.0727]  p 0.0000  collections 36
+mean imputation minus Graph with shortcut                                                  15 minutes +0.1051  interval [+0.0805, +0.1312]  p 0.0000  collections 36
+mean imputation minus Graph with shortcut                                                  30 minutes +0.1568  interval [+0.1176, +0.1971]  p 0.0000  collections 36
+mean imputation minus Graph with shortcut                                                  60 minutes +0.2146  interval [+0.1529, +0.2818]  p 0.0000  collections 35
+forward fill minus Graph with shortcut                                                     5 minutes +0.0383  interval [+0.0278, +0.0465]  p 0.0000  collections 36
+forward fill minus Graph with shortcut                                                     15 minutes +0.0631  interval [+0.0456, +0.0791]  p 0.0000  collections 36
+forward fill minus Graph with shortcut                                                     30 minutes +0.0864  interval [+0.0581, +0.1119]  p 0.0000  collections 36
+forward fill minus Graph with shortcut                                                     60 minutes +0.1230  interval [+0.0754, +0.1678]  p 0.0000  collections 35
