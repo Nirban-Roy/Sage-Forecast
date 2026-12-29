@@ -46,8 +46,8 @@ flowchart LR
 
 ## ▶️ Run it
 
-1. **[Download the code as ZIP](https://github.com/Nirban-Roy/Sage-Forecast/archive/refs/heads/main.zip)** and unzip it.
-2. Open `code/sage_forecast.ipynb` in Jupyter or Kaggle (GPU) and attach the data set.
+1. **[Download the code](https://github.com/Nirban-Roy/Sage-Forecast/archive/refs/heads/main.zip)** and extract the compressed folder.
+2. Open `code/sage_forecast.ipynb` in Jupyter or Kaggle with a graphics processor and attach the data set.
 3. Press **Run All**. Missing packages install on their own.
 
 The data set is not part of this repository. Results of a new run can differ slightly.
